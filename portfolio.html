@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A.D.Gad - شركة رائدة في مجال الإلكترونيات والبرمجيات، الأنظمة المدمجة، تصميم PCB، كاميرات المراقبة، وتطوير المواقع والتطبيقات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#05070e',
+            midnight: '#0b101d',
+            slatepanel: '#101829',
+            crimson: { 400: '#ff4d57', 500: '#e51924', 600: '#c4121c' },
+            cyber: { 400: '#38bdf8', 500: '#00d4ff', 600: '#0284c7' },
+          },
+          keyframes: {
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+            fadeUp: { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.4s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { font-family: 'Cairo', system-ui, sans-serif; background: #05070e; color: #e2e8f0; overflow-x: hidden; }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16,24,41,0.84), rgba(9,13,24,0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.28s ease;
+    }
+    .glass-card:hover { border-color: rgba(0,212,255,0.38); }
+    .glass-card-red:hover { border-color: rgba(229,25,36,0.5); }
+    .brand-text {
+      background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 40%, #ff4d57 74%, #00d4ff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .logo-ring { background: conic-gradient(from 180deg, #e51924, #ff4d57, #00d4ff, #e2e8f0, #e51924); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e51924 0%, #b91c1c 100%);
+      box-shadow: 0 10px 26px -8px rgba(229,25,36,0.58);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #ff2e3a 0%, #dc2626 100%); transform: translateY(-2px); }
+    .btn-cyber {
+      background: rgba(0,212,255,0.09); border: 1px solid rgba(0,212,255,0.36); color: #7dd3fc;
+    }
+    .btn-cyber:hover { background: rgba(0,212,255,0.18); border-color: rgba(0,212,255,0.7); color: #fff; transform: translateY(-2px); }
+    .nav-item.active { color: #fff; }
+    .nav-item.active::after {
+      content: ''; position: absolute; right: 0; bottom: -6px; width: 100%; height: 2px;
+      border-radius: 9999px; background: linear-gradient(90deg, #00d4ff, #e51924);
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeUp 0.35s ease-out forwards; }
+
+    /* Side Drawer Navigation */
+    #sidebarDrawer {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #sidebarDrawer.open {
+      transform: translateX(0);
+    }
+    #sidebarOverlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    #sidebarOverlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-link {
+      transition: all 0.2s ease;
+    }
+    .drawer-link.active {
+      background: linear-gradient(135deg, rgba(229,25,36,0.18), rgba(0,212,255,0.12));
+      border-color: rgba(0,212,255,0.45);
+      color: #ffffff;
+    }
+    .drawer-link.active .drawer-icon {
+      background: rgba(0,212,255,0.2);
+      color: #38bdf8;
+    }
+  </style>
+  <title>معرض الأعمال | A.D.Gad</title>
+</head>
+<body class="bg-obsidian text-slate-200 antialiased">
+  <header class="fixed top-0 right-0 left-0 z-50 border-b border-white/5 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <button id="sidebarOpenBtn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:border-cyber-500/50 hover:bg-cyber-500/10 hover:text-cyber-400 transition-all" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+        <a href="index.html" data-page="home" class="flex items-center gap-3 group">
+          <div class="h-10 w-10 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20">
+            <img src="images/logo.jpg" alt="شعار A.D.Gad" class="h-full w-full rounded-[10px] object-cover" />
+          </div>
+          <div class="leading-tight">
+            <div class="text-lg font-black tracking-wide text-white group-hover:text-cyber-400 transition-colors">A.D.Gad</div>
+            <div class="text-[10px] text-slate-400">مستقبل التكنولوجيا يبدأ هنا</div>
+          </div>
+        </a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all">
+          <i class="fa-brands fa-whatsapp text-sm"></i><span>واتساب</span>
+        </a>
+        <a href="Contact.html" data-page="contact" class="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white transition-all">
+          <i class="fa-solid fa-paper-plane"></i><span>ابدأ مشروعك</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer Backdrop -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm" aria-hidden="true"></div>
+
+  <!-- Sidebar Drawer Navigation -->
+  <aside id="sidebarDrawer" class="fixed top-0 right-0 z-[70] flex h-full w-80 max-w-[86vw] flex-col border-l border-white/10 bg-midnight/95 shadow-2xl backdrop-blur-2xl" role="dialog" aria-modal="true" aria-label="القائمة الجانبية">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20">
+          <img src="images/logo.jpg" alt="شعار A.D.Gad" class="h-full w-full rounded-[10px] object-cover" />
+        </div>
+        <div class="leading-tight">
+          <div class="text-base font-black text-white">A.D.Gad</div>
+          <div class="text-[10px] text-slate-400">القائمة الرئيسية</div>
+        </div>
+      </div>
+      <button id="sidebarCloseBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-crimson-500/50 hover:bg-crimson-500/15 hover:text-white transition-all" aria-label="إغلاق القائمة الجانبية">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="التنقل الجانبي">
+        <a href="index.html" data-page="home" class="drawer-link  flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-house"></i></span><span>الرئيسية</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+        <a href="Services.html" data-page="services" class="drawer-link  flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-cogs"></i></span><span>الخدمات</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+        <a href="Projects.html" data-page="projects" class="drawer-link  flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-diagram-project"></i></span><span>المشاريع</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+        <a href="portfolio.html" data-page="portfolio" class="drawer-link active flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-briefcase"></i></span><span>معرض الأعمال</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+        <a href="About.html" data-page="about" class="drawer-link  flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-circle-info"></i></span><span>من نحن</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+        <a href="Contact.html" data-page="contact" class="drawer-link  flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white"><span class="drawer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-envelope"></i></span><span>اتصل بنا</span><i class="fa-solid fa-chevron-left mr-auto text-[10px] opacity-50"></i></a>
+    </nav>
+
+    <div class="border-t border-white/10 p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="Contact.html" class="btn-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white transition-all">
+          <i class="fa-solid fa-paper-plane"></i><span>ابدأ مشروعك</span>
+        </a>
+        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all">
+          <i class="fa-brands fa-whatsapp text-sm"></i><span>واتساب</span>
+        </a>
+      </div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <a href="https://www.facebook.com/profile.php?id=61571597246257" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-blue-400 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/a_d_gad_electronics/" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-pink-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://x.com/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="تويتر X" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-sky-300 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://t.me/ADGadTech" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-cyber-400 transition-colors"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://www.youtube.com/@A.D.GadElectronicsCompany" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-crimson-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.linkedin.com/company/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="لينكد إن" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-300 hover:text-blue-300 transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <section class="pt-28 pb-12 sm:pt-36 grid-bg">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-crimson-500/30 bg-crimson-500/10 px-4 py-1 text-xs font-bold text-crimson-400"><i class="fa-solid fa-trophy"></i> أعمال حقيقية منشورة</span>
+          <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">معرض أعمالنا</h1>
+          <p class="mt-3 max-w-2xl mx-auto text-slate-300">نفخر بتقديم إبداعاتنا لشركائنا وعملائنا في مصر والكويت والعالم العربي.</p>
+
+          <div class="mt-8 flex flex-wrap justify-center gap-2">
+            <button type="button" data-filter="all" class="pf-filter rounded-full px-5 py-2 text-xs font-bold bg-crimson-500 text-white shadow-lg shadow-crimson-500/30">الكل (7)</button>
+            <button type="button" data-filter="website" class="pf-filter rounded-full px-5 py-2 text-xs font-bold border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10">مواقع إلكترونية</button>
+            <button type="button" data-filter="interactive" class="pf-filter rounded-full px-5 py-2 text-xs font-bold border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10">مواقع ومنصات تفاعلية</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="website">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-globe"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">موقع شركة</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">A.D.Gad - الموقع الرسمي</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">الموقع الرسمي لشركة A.D.Gad للإلكترونيات والبرمجيات، يعرض خدمات الشركة ومشاريعها.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">GSAP</span></div>
+            <a href="https://abdallah-gad.github.io/adgad-website/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">زيارة الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="interactive">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">منصة تعليمية</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">منصة A.D.Gad | Platform</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">موقع تفاعلي للمساعدة في دراسة طلاب المعهد العالي للعلوم الصحية التطبيقية بشربين حتى عام 2031-2032.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/A.D.Gad-platform/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">زيارة المنصة <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="website">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-shirt"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">معرض أقمشة</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">معرض نبته تكس - الأقمشة</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">موقع متخصص في عرض الأقمشة ومنتجات النسيج بتصميم عصري وجذاب.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/nabta-tex/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">زيارة الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="website">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-mosque"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">أكاديمية تعليمية</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">اتقان أكاديمي - تعليم القرآن</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">منصة متخصصة في تعليم القرآن الكريم والتجويد بتصميم روحاني وجذاب.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/atqan-academy/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">زيارة الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="website">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-building"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">مقاولات - الكويت</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">شركة أبو محمود - الكويت</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">موقع رسمي لشركة تركيب السيراميك والمقاولات في الكويت يعرض الخدمات والمشاريع.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/almwafy/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">زيارة الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="interactive">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-language"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">اختبار تفاعلي</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">بنك أسئلة - إنجليزي وطبي</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">موقع تفاعلي لاختبار الطلاب في اللغة الإنجليزية والمصطلحات الطبية.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/Bank---medical/" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">تجربة الاختبار <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="pf-card glass-card rounded-3xl p-6 flex flex-col" data-category="interactive">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-500/20 to-cyber-500/20 text-cyber-400 text-xl"><i class="fa-solid fa-atom"></i></div>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300">اختبار كيمياء</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">اختبار الكيمياء التفاعلي</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-7 flex-1">موقع اختبار تفاعلي لطلاب الجامعة في مادة الكيمياء.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">HTML5</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">CSS3</span><span class="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">JavaScript</span></div>
+            <a href="https://abdallah-gad.github.io/Tests-Links/General-Chemistry-Final.html" target="_blank" rel="noopener noreferrer" class="mt-5 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold">تجربة الاختبار <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+        </div>
+
+        <!-- Accounting Software Spotlight -->
+        <div class="mt-16 glass-card rounded-3xl p-7 sm:p-10 border-cyber-500/25">
+          <div class="text-center max-w-2xl mx-auto">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyber-500/15 text-cyber-400 text-2xl"><i class="fa-solid fa-calculator"></i></div>
+            <h2 class="mt-4 text-2xl font-black text-white sm:text-3xl">برنامج نبته تكس للمحاسبة</h2>
+            <p class="mt-2 text-sm text-slate-300">نظام محاسبي متكامل تم تطويره خصيصًا لمعرض نبته تكس للأقمشة.</p>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm text-slate-200">
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>إدارة العملاء والموردين</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>إدارة المخزون والمنتجات</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>الفواتير والتقارير المالية</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>تصدير إلى Excel و PDF</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>متابعة المديونيات والسداد</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>دعم البيع نقدي وآجل</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>إدارة التوبات والأوزان</div>
+            <div class="rounded-xl bg-white/5 px-4 py-3 flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyber-400"></i>تقارير مبيعات متعددة</div>
+          </div>
+          <p class="mt-6 text-center text-xs font-bold text-cyber-400">التقنيات المستخدمة: Python · Tkinter · SQLite · Pandas · Matplotlib · FPDF</p>
+        </div>
+
+        <!-- Designed Logos -->
+        <div class="mt-16">
+          <h2 class="text-center text-3xl font-black text-white mb-8"><i class="fa-solid fa-paintbrush text-crimson-400 ml-2"></i>لوجوهات صممناها</h2>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-microchip"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">A.D.Gad</h4>
+            <p class="text-[11px] text-slate-400 mt-1">هوية الشركة الإلكترونية</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">A.D.Gad | Platform</h4>
+            <p class="text-[11px] text-slate-400 mt-1">منصة تعليمية</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-shirt"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">نبته تكس</h4>
+            <p class="text-[11px] text-slate-400 mt-1">معرض أقمشة</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-layer-group"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">رودي تكس</h4>
+            <p class="text-[11px] text-slate-400 mt-1">معرض أقمشة</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-mosque"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">اتقان أكاديمي</h4>
+            <p class="text-[11px] text-slate-400 mt-1">تعليم القرآن الكريم</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-running"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">أبو هشام</h4>
+            <p class="text-[11px] text-slate-400 mt-1">مصنع ملابس رياضية</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-building"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">أبو محمود</h4>
+            <p class="text-[11px] text-slate-400 mt-1">مقاولات الكويت</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-crimson-400 text-xl"><i class="fa-solid fa-ice-cream"></i></div>
+            <h4 class="mt-3 font-bold text-white text-sm">قاصد كريم</h4>
+            <p class="text-[11px] text-slate-400 mt-1">محل آيس كريم</p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-white/10 bg-midnight/95 pt-12 pb-8 mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 overflow-hidden rounded-xl p-[1.5px] logo-ring">
+            <img src="images/logo.jpg" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover" />
+          </div>
+          <div>
+            <div class="text-lg font-black text-white">A.D.Gad</div>
+            <div class="text-xs text-slate-400">شركة رائدة في مجال الإلكترونيات والبرمجيات</div>
+          </div>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://www.facebook.com/profile.php?id=61571597246257" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-blue-500/60 hover:text-blue-400 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/a_d_gad_electronics/" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-pink-500/60 hover:text-pink-400 transition-all"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="تويتر X" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-sky-400/60 hover:text-sky-300 transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://t.me/ADGadTech" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-cyber-500/60 hover:text-cyber-400 transition-all"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-emerald-500/60 hover:text-emerald-400 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.youtube.com/@A.D.GadElectronicsCompany" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-crimson-500/60 hover:text-crimson-400 transition-all"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="لينكد إن" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:border-blue-400/60 hover:text-blue-300 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-white/5 pt-6 text-center text-xs text-slate-500">
+        © 2026 جميع الحقوق محفوظة لـ <span class="font-bold text-slate-300">A.D.Gad</span> — نفخر بتقديم أفضل الحلول التقنية لعملائنا في مصر والكويت والعالم العربي.
+      </div>
+    </div>
+  </footer>
+  <!-- Floating WhatsApp Button (Mobile Only) -->
+  <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white shadow-xl shadow-emerald-500/40 ring-2 ring-emerald-300/30 transition-transform hover:scale-105 active:scale-95 sm:hidden">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <button id="scrollTopBtn" type="button" class="fixed bottom-5 left-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full btn-primary text-white shadow-xl" aria-label="العودة للأعلى">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+  <div id="toast" class="fixed bottom-24 right-5 sm:bottom-5 z-50 hidden max-w-sm rounded-2xl border border-cyber-500/40 bg-midnight/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-xl"></div>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    // Sidebar Drawer Navigation
+    const sidebarOpenBtn = document.getElementById('sidebarOpenBtn');
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    const sidebarDrawer = document.getElementById('sidebarDrawer');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    function openSidebar() {
+      if (!sidebarDrawer || !sidebarOverlay) return;
+      sidebarDrawer.classList.add('open');
+      sidebarOverlay.classList.add('open');
+      sidebarOverlay.setAttribute('aria-hidden', 'false');
+      if (sidebarOpenBtn) sidebarOpenBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      if (!sidebarDrawer || !sidebarOverlay) return;
+      sidebarDrawer.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+      sidebarOverlay.setAttribute('aria-hidden', 'true');
+      if (sidebarOpenBtn) sidebarOpenBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    if (sidebarOpenBtn) sidebarOpenBtn.addEventListener('click', openSidebar);
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeSidebar);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+    document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', closeSidebar));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+    // Scroll to top
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    if (scrollBtn) {
+      window.addEventListener('scroll', () => {
+        scrollBtn.classList.toggle('hidden', window.scrollY < 280);
+        scrollBtn.classList.toggle('flex', window.scrollY >= 280);
+      }, { passive: true });
+      scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    // Filters (Services / Projects / Portfolio)
+    function bindFilter(btnSel, cardSel) {
+      const btns = document.querySelectorAll(btnSel);
+      const cards = document.querySelectorAll(cardSel);
+      if (!btns.length) return;
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.filter;
+          btns.forEach((b) => {
+            b.className = b === btn
+              ? btnSel.slice(1) + ' rounded-full px-5 py-2 text-xs font-bold bg-crimson-500 text-white shadow-lg shadow-crimson-500/30'
+              : btnSel.slice(1) + ' rounded-full px-5 py-2 text-xs font-bold border border-white/15 bg-white/5 text-slate-300 hover:bg-white/10';
+          });
+          cards.forEach((c) => {
+            const show = val === 'all' || c.dataset.category === val;
+            c.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    }
+    bindFilter('.svc-filter', '.svc-card');
+    bindFilter('.prj-filter', '.prj-card');
+    bindFilter('.pf-filter', '.pf-card');
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const ans = item.querySelector('.faq-ans');
+        if (ans) ans.classList.toggle('hidden');
+      });
+    });
+
+    // Animated Counters
+    function runCounters() {
+      document.querySelectorAll('.stat-num').forEach((el) => {
+        const target = parseInt(el.dataset.target || '0', 10);
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min((now - start) / 1000, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    runCounters();
+
+    // Contact Form (Mailto + WhatsApp)
+    const form = document.getElementById('contactForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const type = document.getElementById('requestType').value;
+        const msg = document.getElementById('userMessage').value.trim();
+        if (!name || !email || !msg) {
+          showToast('الرجاء تعبئة الاسم والبريد الإلكتروني والرسالة.');
+          return;
+        }
+        const subject = encodeURIComponent(`رسالة جديدة من ${name} - ${type}`);
+        const body = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || 'غير مدخل'}\nنوع الطلب: ${type}\nالرسالة:\n${msg}`);
+        window.location.href = `mailto:adgadabdallahgad@gmail.com?subject=${subject}&body=${body}`;
+        showToast('تم تجهيز الرسالة وفتح برنامج البريد الإلكتروني.');
+      });
+    }
+    const waBtn = document.getElementById('sendWhatsappBtn');
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        const name = (document.getElementById('userName')?.value || '').trim();
+        const type = document.getElementById('requestType')?.value || 'استفسار';
+        const msg = (document.getElementById('userMessage')?.value || '').trim();
+        const text = encodeURIComponent(`مرحباً A.D.Gad، أنا ${name || 'عميل جديد'} (${type}): ${msg || 'أرغب في الاستفسار عن خدماتكم.'}`);
+        window.open(`https://api.whatsapp.com/send/?phone=201115255682&text=${text}`, '_blank', 'noopener,noreferrer');
+        showToast('تم فتح محادثة واتساب مباشرة.');
+      });
+    }
+
+  </script>
+</body>
+</html>
