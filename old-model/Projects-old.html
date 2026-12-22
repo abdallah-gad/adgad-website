@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مشاريع A.D.Gad الهندسية والبرمجية: نظام تحكم صناعي ذكي، برنامج Gesture Control، روبوت الاستكشاف، كاميرات 4K، والمنزل الذكي." />
+  <link rel="icon" type="image/png" href="icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search).get('lang');
+        var l = (p === 'en' || p === 'ar') ? p : localStorage.getItem('adgad_lang');
+        if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070e', midnight: '#0a0f1c', slatepanel: '#101829',
+            crimson: { 400: '#ff4d57', 500: '#e51924', 600: '#c4121c' },
+            cyber: { 400: '#38bdf8', 500: '#00d4ff', 600: '#0284c7' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <title>مشاريعنا الهندسية والبرمجية | A.D.Gad</title>
+</head>
+<body data-page="projects" class="bg-obsidian text-slate-100 antialiased">
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+  <header class="site-header">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="sidebarOpenBtn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:border-cyber-500/50 transition-all" data-i18n-aria="nav.openMenu" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20">
+            <img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" />
+          </div>
+          <div class="leading-tight">
+            <div class="text-base sm:text-lg font-black tracking-wide text-white group-hover:text-cyber-400 transition-colors">A.D.Gad</div>
+            <div class="hidden sm:block text-[10px] font-semibold text-slate-400" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div>
+          </div>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 backdrop-blur-xl">
+        <a href="index.html" class="top-nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="Services.html" class="top-nav-link" data-i18n="nav.services">الخدمات</a>
+        <a href="Projects.html" class="top-nav-link active" data-i18n="nav.projects">المشاريع</a>
+        <a href="portfolio.html" class="top-nav-link" data-i18n="nav.portfolio">معرض الأعمال</a>
+        <a href="About.html" class="top-nav-link" data-i18n="nav.about">من نحن</a>
+        <a href="Contact.html" class="top-nav-link" data-i18n="nav.contact">اتصل بنا</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="lang-toggle" title="Switch to English" aria-label="Switch to English"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button>
+        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 h-[38px] rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all whitespace-nowrap"><i class="fa-brands fa-whatsapp text-sm"></i><span data-i18n="cta.whatsapp">واتساب</span></a>
+        <a href="Contact.html" class="btn-primary inline-flex items-center gap-1.5 h-[38px] rounded-xl px-3.5 sm:px-4 text-xs font-extrabold text-white whitespace-nowrap shrink-0"><i class="fa-solid fa-rocket text-[11px]"></i><span data-i18n="cta.startProject">ابدأ مشروعك</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarOverlay" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm" aria-hidden="true"></div>
+  <aside id="sidebarDrawer" class="fixed top-0 z-[70] flex h-full w-80 max-w-[86vw] flex-col bg-midnight/95 shadow-2xl backdrop-blur-2xl" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+        <div><div class="text-base font-black text-white">A.D.Gad</div><div class="text-[10px] text-slate-400" data-i18n="nav.menuLabel">القائمة الرئيسية</div></div>
+      </div>
+      <button id="sidebarCloseBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300" data-i18n-aria="nav.closeMenu" aria-label="إغلاق القائمة الجانبية"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+      <a href="index.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-house"></i></span><span data-i18n="nav.home">الرئيسية</span></a>
+      <a href="Services.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-layer-group"></i></span><span data-i18n="nav.services">الخدمات</span></a>
+      <a href="Projects.html" class="drawer-link active flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-diagram-project"></i></span><span data-i18n="nav.projects">المشاريع</span></a>
+      <a href="portfolio.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-briefcase"></i></span><span data-i18n="nav.portfolio">معرض الأعمال</span></a>
+      <a href="About.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-circle-info"></i></span><span data-i18n="nav.about">من نحن</span></a>
+      <a href="Contact.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-envelope"></i></span><span data-i18n="nav.contact">اتصل بنا</span></a>
+    </nav>
+    <div class="border-t border-white/10 p-4"><button type="button" class="lang-toggle w-full justify-center"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button></div>
+  </aside>
+
+  <main>
+    <section class="enterprise-bg pt-28 pb-16 sm:pt-36 relative overflow-hidden">
+      <div class="aurora-orb -top-20 right-10 h-96 w-96 bg-cyber-500/15"></div>
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="eyebrow"><i class="fa-solid fa-diagram-project"></i><span data-i18n="prj.eyebrow">الابتكار الهندسي والبرمجي</span></span>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-black text-white" data-i18n="prj.title">مشاريعنا</h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300" data-i18n="prj.sub">استعرض أحدث مشاريعنا المبتكرة المنفذة بأعلى معايير الدقة والجودة.</p>
+
+          <div class="mt-8 flex flex-wrap justify-center gap-2">
+            <button type="button" data-filter="all" class="prj-filter filter-btn is-active" data-i18n="prj.filter.all">الكل (6)</button>
+            <button type="button" data-filter="electronics" class="prj-filter filter-btn" data-i18n="prj.filter.electronics">إلكترونيات</button>
+            <button type="button" data-filter="software" class="prj-filter filter-btn" data-i18n="prj.filter.software">برمجيات</button>
+            <button type="button" data-filter="embedded" class="prj-filter filter-btn" data-i18n="prj.filter.embedded">أنظمة مدمجة</button>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 text-start">
+          <article class="prj-card bento-card rounded-3xl overflow-hidden flex flex-col group" data-category="electronics">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/pcb.jpg" alt="Smart Control" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-emerald-500/95 px-3 py-1 text-[11px] font-bold text-white shadow-lg" data-i18n="prj.status.done">مكتمل</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.1.t">نظام تحكم صناعي ذكي</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.1.d">نظام إلكتروني متقدم للتحكم في خطوط الإنتاج الصناعية باستخدام متحكمات ESP32 ومستشعرات ذكية مع مراقبة لحظية وتنبيهات أعطال فورية.</p>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">Arduino</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">ESP32</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">Sensors</span></div>
+            </div>
+          </article>
+
+          <article class="prj-card bento-card bento-card-red rounded-3xl overflow-hidden flex flex-col group" data-category="software">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/software.jpg" alt="Gesture Control" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-cyber-500/95 px-3 py-1 text-[11px] font-bold text-obsidian shadow-lg" data-i18n="prj.status.download">متاح للتحميل</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.2.t">برنامج التحكم الذكي - Gesture Control</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.2.d">التحكم بالكمبيوتر باستخدام حركات اليد عبر الكاميرا بدعم Windows و Linux وواجهة عربية وإنجليزية. (Windows 10/11، 4GB RAM)</p>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">Python</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">OpenCV</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">AI</span></div>
+              <a href="downloads/Gesture Control Setup.zip" class="mt-4 btn-cyber inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold"><i class="fa-solid fa-download"></i><span data-i18n="prj.downloadBtn">تحميل البرنامج</span></a>
+            </div>
+          </article>
+
+          <article class="prj-card bento-card bento-card-gold rounded-3xl overflow-hidden flex flex-col group" data-category="embedded">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/pcb.jpg" alt="Exploration Robot" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-amber-500/95 px-3 py-1 text-[11px] font-bold text-obsidian shadow-lg" data-i18n="prj.status.dev">قيد التطوير 75%</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.3.t">روبوت ذكي للاستكشاف</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.3.d">روبوت مزود بكاميرات ومستشعرات للتنقل والاستكشاف في الأماكن الضيقة والخطرة.</p>
+              <div class="mt-4"><div class="flex justify-between text-[11px] text-slate-400 mb-1.5"><span data-i18n="prj.progressLabel">نسبة الإنجاز</span><span class="text-cyber-400 font-bold">75%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-3/4 rounded-full bg-gradient-to-l from-crimson-500 to-cyber-500"></div></div></div>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-slate-300">Raspberry Pi</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-slate-300">ROS</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-slate-300">AI Vision</span></div>
+            </div>
+          </article>
+
+          <article class="prj-card bento-card rounded-3xl overflow-hidden flex flex-col group" data-category="electronics">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/cctv.jpg" alt="4K CCTV" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-emerald-500/95 px-3 py-1 text-[11px] font-bold text-white shadow-lg" data-i18n="prj.status.done">مكتمل</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.4.t">نظام كاميرات مراقبة 4K</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.4.d">رؤية ليلية حتى 50 متر، كشف تلقائي للحركة والوجوه، تخزين سحابي آمن، وتطبيق للتحكم عن بعد.</p>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">AI Detection</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">4K</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">Cloud Storage</span></div>
+            </div>
+          </article>
+
+          <article class="prj-card bento-card bento-card-red rounded-3xl overflow-hidden flex flex-col group" data-category="software">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/web-dev.jpg" alt="Project Management App" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-purple-500/95 px-3 py-1 text-[11px] font-bold text-white shadow-lg" data-i18n="prj.status.soon">قريبًا</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.5.t">تطبيق إدارة المشاريع</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.5.d">تطبيق متكامل لإدارة المشاريع والفرق عن بعد مع ميزات متطورة للتخطيط والمتابعة الذكية.</p>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">Flutter</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">Firebase</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-crimson-400">AI</span></div>
+            </div>
+          </article>
+
+          <article class="prj-card bento-card rounded-3xl overflow-hidden flex flex-col group" data-category="embedded">
+            <div class="relative aspect-[16/10] overflow-hidden"><img src="images/servers-cloud.jpg" alt="Smart Home" class="h-full w-full object-cover img-zoom" /><span class="absolute top-3 end-3 rounded-full bg-emerald-500/95 px-3 py-1 text-[11px] font-bold text-white shadow-lg" data-i18n="prj.status.done">مكتمل</span></div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="prj.6.t">نظام المنزل الذكي</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-7 flex-1" data-i18n="prj.6.d">التحكم في الإضاءة والأجهزة عبر Alexa و Google Home مع جدولة تلقائية واستشعار الحركة والحرارة وتقارير استهلاك الطاقة.</p>
+              <div class="mt-4 flex flex-wrap gap-1.5"><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">IoT</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">Voice Control</span><span class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] text-cyber-400">ESP8266</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="mt-20">
+          <h2 class="text-center text-3xl font-black text-white mb-10" data-i18n="prj.test.title">آراء عملائنا</h2>
+          <div class="grid gap-6 md:grid-cols-3">
+            <div class="bento-card rounded-3xl p-7 text-center reveal"><div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div><p class="text-sm text-slate-300 leading-7" data-i18n="prj.test.1.q">"تعاملت مع A.D.Gad في مشروع تصميم دائرة إلكترونية، وكانت النتيجة أكثر من رائعة. احترافية ودقة في العمل."</p><div class="mt-5 text-xs font-extrabold text-cyber-400" data-i18n="prj.test.1.a">أحمد محمد — مهندس إلكترونيات</div></div>
+            <div class="bento-card bento-card-red rounded-3xl p-7 text-center reveal reveal-delay-1"><div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div><p class="text-sm text-slate-300 leading-7" data-i18n="prj.test.2.q">"برنامج التحكم الذكي ساعدنا كثيرًا في تطوير نظامنا. دعم فني ممتاز وتحديثات مستمرة."</p><div class="mt-5 text-xs font-extrabold text-cyber-400" data-i18n="prj.test.2.a">سارة خالد — مديرة مشاريع</div></div>
+            <div class="bento-card rounded-3xl p-7 text-center reveal reveal-delay-2"><div class="text-amber-400 text-sm mb-3 tracking-widest">★★★★★</div><p class="text-sm text-slate-300 leading-7" data-i18n="prj.test.3.q">"نظام المنزل الذكي غير حياتنا اليومية. سهولة في الاستخدام وأداء ممتاز."</p><div class="mt-5 text-xs font-extrabold text-cyber-400" data-i18n="prj.test.3.a">محمد علي — صاحب منزل ذكي</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-midnight/95 pt-14 pb-8 mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4 space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="h-11 w-11 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+            <div><div class="text-lg font-black text-white">A.D.Gad</div><div class="text-[11px] text-cyber-400 font-semibold" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div></div>
+          </a>
+          <p class="text-xs leading-7 text-slate-400 max-w-xs" data-i18n="footer.about">شركة هندسة تكنولوجية متكاملة تجمع بين تصميم وتطوير المواقع، السيرفرات والباك اند، المنيو الإلكتروني، والأنظمة المدمجة وتصميم PCB.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://www.facebook.com/profile.php?id=61571597246257" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-400"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+            <a href="https://www.instagram.com/a_d_gad_electronics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-pink-400"><i class="fa-brands fa-instagram text-xs"></i></a>
+            <a href="https://x.com/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="X" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-sky-300"><i class="fa-brands fa-x-twitter text-xs"></i></a>
+            <a href="https://t.me/ADGadTech" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-cyber-400"><i class="fa-brands fa-telegram text-xs"></i></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+            <a href="https://www.youtube.com/@A.D.GadElectronicsCompany" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-crimson-400"><i class="fa-brands fa-youtube text-xs"></i></a>
+            <a href="https://www.linkedin.com/company/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-300"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.pages">الشركة</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-cyber-400" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="nav.services">الخدمات</a></li>
+            <li><a href="Projects.html" class="hover:text-cyber-400" data-i18n="nav.projects">المشاريع</a></li>
+            <li><a href="portfolio.html" class="hover:text-cyber-400" data-i18n="nav.portfolio">معرض الأعمال</a></li>
+            <li><a href="About.html" class="hover:text-cyber-400" data-i18n="nav.about">من نحن</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.services">أبرز الخدمات</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.web">تصميم المواقع والواجهات</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.servers">السيرفرات والباك اند والدومين</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.menu">المنيو الإلكتروني QR للمطاعم</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.pcb">PCB والأنظمة المدمجة وكاميرات 4K</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.contact">تواصل مباشر</h4>
+          <div class="space-y-2.5 text-xs text-slate-300">
+            <a href="mailto:adgadabdallahgad@gmail.com" class="flex items-center gap-2 hover:text-cyber-400"><i class="fa-solid fa-envelope text-crimson-400"></i><span dir="ltr" class="truncate">adgadabdallahgad@gmail.com</span></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-emerald-400"></i><span dir="ltr">+20 111 525 5682</span></a>
+            <div class="flex items-start gap-2 text-slate-400 pt-1"><i class="fa-solid fa-clock text-cyber-400 mt-0.5"></i><span data-i18n="footer.hours">الأحد – الخميس: 9 ص – 6 م · دعم واتساب 24/7</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 border-t border-white/5 pt-6 text-center text-xs text-slate-500" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لـ A.D.Gad — نفخر بخدمة عملائنا في مصر والكويت والعالم العربي.</div>
+    </div>
+  </footer>
+
+  <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.waFloat" aria-label="تواصل عبر واتساب" class="float-wa fixed bottom-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white shadow-xl sm:hidden"><i class="fa-brands fa-whatsapp"></i></a>
+  <button id="scrollTopBtn" type="button" class="float-top fixed bottom-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full btn-primary text-white shadow-xl" data-i18n-aria="aria.scrollTop" aria-label="العودة للأعلى"><i class="fa-solid fa-chevron-up"></i></button>
+  <div id="toast" class="fixed bottom-24 sm:bottom-6 start-5 z-50 hidden max-w-sm rounded-2xl border border-cyber-500/40 bg-midnight/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-xl"></div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

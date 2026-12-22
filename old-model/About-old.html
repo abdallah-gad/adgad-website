@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="من نحن — شركة A.D.Gad والمؤسس والمدير التنفيذي المهندس عبدالله جاد، مسيرته التعليمية وإنجازاته الجمهورية ومشاركاته في معارض التعليم الفني." />
+  <link rel="icon" type="image/png" href="icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search).get('lang');
+        var l = (p === 'en' || p === 'ar') ? p : localStorage.getItem('adgad_lang');
+        if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070e', midnight: '#0a0f1c', slatepanel: '#101829',
+            crimson: { 400: '#ff4d57', 500: '#e51924', 600: '#c4121c' },
+            cyber: { 400: '#38bdf8', 500: '#00d4ff', 600: '#0284c7' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <title>من نحن والمؤسس م. عبدالله جاد | A.D.Gad</title>
+</head>
+<body data-page="about" class="bg-obsidian text-slate-100 antialiased">
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+  <header class="site-header">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="sidebarOpenBtn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white" data-i18n-aria="nav.openMenu" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false"><i class="fa-solid fa-bars text-base"></i></button>
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+          <div class="leading-tight"><div class="text-base sm:text-lg font-black tracking-wide text-white group-hover:text-cyber-400 transition-colors">A.D.Gad</div><div class="hidden sm:block text-[10px] font-semibold text-slate-400" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div></div>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 backdrop-blur-xl">
+        <a href="index.html" class="top-nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="Services.html" class="top-nav-link" data-i18n="nav.services">الخدمات</a>
+        <a href="Projects.html" class="top-nav-link" data-i18n="nav.projects">المشاريع</a>
+        <a href="portfolio.html" class="top-nav-link" data-i18n="nav.portfolio">معرض الأعمال</a>
+        <a href="About.html" class="top-nav-link active" data-i18n="nav.about">من نحن</a>
+        <a href="Contact.html" class="top-nav-link" data-i18n="nav.contact">اتصل بنا</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="lang-toggle" title="Switch to English" aria-label="Switch to English"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button>
+        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 h-[38px] rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap"><i class="fa-brands fa-whatsapp text-sm"></i><span data-i18n="cta.whatsapp">واتساب</span></a>
+        <a href="Contact.html" class="btn-primary inline-flex items-center gap-1.5 h-[38px] rounded-xl px-3.5 sm:px-4 text-xs font-extrabold text-white whitespace-nowrap shrink-0"><i class="fa-solid fa-rocket text-[11px]"></i><span data-i18n="cta.startProject">ابدأ مشروعك</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarOverlay" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm" aria-hidden="true"></div>
+  <aside id="sidebarDrawer" class="fixed top-0 z-[70] flex h-full w-80 max-w-[86vw] flex-col bg-midnight/95 shadow-2xl backdrop-blur-2xl" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+        <div><div class="text-base font-black text-white">A.D.Gad</div><div class="text-[10px] text-slate-400" data-i18n="nav.menuLabel">القائمة الرئيسية</div></div>
+      </div>
+      <button id="sidebarCloseBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300" data-i18n-aria="nav.closeMenu" aria-label="إغلاق القائمة الجانبية"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+      <a href="index.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-house"></i></span><span data-i18n="nav.home">الرئيسية</span></a>
+      <a href="Services.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-layer-group"></i></span><span data-i18n="nav.services">الخدمات</span></a>
+      <a href="Projects.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-diagram-project"></i></span><span data-i18n="nav.projects">المشاريع</span></a>
+      <a href="portfolio.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-briefcase"></i></span><span data-i18n="nav.portfolio">معرض الأعمال</span></a>
+      <a href="About.html" class="drawer-link active flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-circle-info"></i></span><span data-i18n="nav.about">من نحن</span></a>
+      <a href="Contact.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-envelope"></i></span><span data-i18n="nav.contact">اتصل بنا</span></a>
+    </nav>
+    <div class="border-t border-white/10 p-4"><button type="button" class="lang-toggle w-full justify-center"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button></div>
+  </aside>
+
+  <main>
+    <section class="enterprise-bg pt-28 pb-16 sm:pt-36 relative overflow-hidden">
+      <div class="aurora-orb -top-20 left-10 h-96 w-96 bg-amber-500/10"></div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- Hero Heading -->
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="eyebrow"><i class="fa-solid fa-circle-info"></i><span data-i18n="about.eyebrow">عالم الابتكار والإبداع</span></span>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-black text-white" data-i18n="about.title">من نحن</h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300" data-i18n="about.sub">نقدم أحدث الحلول البرمجية والسحابية والإلكترونية بلمسة هندسية احترافية.</p>
+        </div>
+
+        <!-- Company Intro -->
+        <div class="bento-card rounded-3xl p-7 sm:p-10 text-center reveal">
+          <p class="text-sm sm:text-base leading-9 text-slate-200 max-w-4xl mx-auto" data-i18n-html="about.intro">
+            تأسست شركة <strong class="text-crimson-400">A.D.Gad</strong> لتقديم حلول تقنية متكاملة تجمع بين <strong class="text-cyber-400">تطوير المواقع والفرونت/باك اند، إعداد السيرفرات واستشارات الدومين، تصميم المنيو الإلكتروني للمطاعم والكافيهات</strong>، إلى جانب تخصصنا الأصيل في الدوائر الإلكترونية، الأنظمة المدمجة، كاميرات المراقبة، وتصميم لوحات <strong class="text-amber-400">(PCB)</strong>.
+          </p>
+        </div>
+
+        <!-- Founder Spotlight -->
+        <div class="bento-card bento-card-gold rounded-3xl p-7 sm:p-10 border-amber-400/20 reveal">
+          <div class="grid gap-8 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-4 flex flex-col items-center">
+              <div class="relative w-52 h-52 sm:w-60 sm:h-60 animate-float-slow">
+                <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-crimson-500/35 via-amber-400/25 to-cyber-500/35 blur-xl"></div>
+                <div class="relative h-full w-full overflow-hidden rounded-3xl p-[2.5px] logo-ring shadow-2xl">
+                  <img src="images/founder.jpg" alt="Eng. Abdallah Gad" class="h-full w-full rounded-[22px] object-cover bg-obsidian" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="hidden h-full w-full flex-col items-center justify-center rounded-[22px] bg-obsidian text-center px-4">
+                    <i class="fa-solid fa-user-tie text-5xl text-amber-400"></i>
+                    <span class="mt-3 text-base font-black gold-name" data-i18n="about.founder.short">م. عبدالله جاد</span>
+                    <span class="text-xs text-slate-400 mt-1" data-i18n="about.founder.badge">المؤسس والمدير التنفيذي</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 text-center">
+                <div class="text-base font-black gold-name" data-i18n="about.founder.name">المهندس عبدالله جاد</div>
+                <div class="text-xs text-cyber-400 font-semibold mt-0.5" data-i18n="about.founder.badge">المؤسس والمدير التنفيذي</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 text-center lg:text-start">
+              <span class="eyebrow eyebrow-red"><i class="fa-solid fa-user-tie"></i><span data-i18n="about.founder.badge">المؤسس والمدير التنفيذي</span></span>
+              <h2 class="mt-3 text-3xl sm:text-4xl font-black gold-name" data-i18n="about.founder.name">المهندس عبدالله جاد</h2>
+              <p class="mt-2 text-sm sm:text-base font-bold text-cyber-400" data-i18n="about.founder.uni">طالب بالمعهد العالي للعلوم الصحية التطبيقية - شربين</p>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="about.founder.dept">قسم صيانة الأجهزة الطبية · ليدر الفرقة الأولى لجميع الشعب</p>
+
+              <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-crimson-500/15 border border-crimson-500/35 px-3.5 py-1.5 text-xs font-bold text-crimson-300"><i class="fa-solid fa-trophy"></i><span data-i18n="about.b1">الرابع جمهوري - مبتكر صغير 2024</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-crimson-500/15 border border-crimson-500/35 px-3.5 py-1.5 text-xs font-bold text-crimson-300"><i class="fa-solid fa-trophy"></i><span data-i18n="about.b2">الخامس جمهوري - أوائل الطلبة 2025</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 px-3.5 py-1.5 text-xs font-bold text-amber-300"><i class="fa-solid fa-star"></i><span data-i18n="about.b3">الطالب المثالي 2025</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3.5 py-1.5 text-xs font-bold text-emerald-300"><i class="fa-solid fa-building"></i><span data-i18n="about.b4">معرض التعليم الفني 2025</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 px-3.5 py-1.5 text-xs font-bold text-purple-300"><i class="fa-solid fa-building"></i><span data-i18n="about.b5">معرض التعليم الفني 2026</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-cyber-500/15 border border-cyber-500/35 px-3.5 py-1.5 text-xs font-bold text-cyber-300"><i class="fa-solid fa-graduation-cap"></i><span data-i18n="about.b6">معهد العلوم الصحية - صيانة أجهزة طبية</span></span>
+              </div>
+
+              <p class="mt-5 text-sm sm:text-base leading-8 text-slate-300" data-i18n-html="about.founder.desc">
+                يتمتع <strong class="gold-name">المهندس عبدالله جاد</strong> بخبرة متعددة التخصصات تشمل تطوير الويب والأنظمة الخلفية والسيرفرات، تصميم الدوائر الإلكترونية، تطوير الأنظمة المدمجة، وبرمجة الحلول الذكية. يسعى دائمًا للابتكار وتحقيق أعلى معايير الجودة في كل مشروع تقدمه الشركة.
+              </p>
+
+              <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
+                <a href="Contact.html" class="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white"><i class="fa-solid fa-paper-plane"></i><span data-i18n="about.btn.contact">تواصل معنا</span></a>
+                <a href="Projects.html" class="btn-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"><i class="fa-solid fa-diagram-project"></i><span data-i18n="about.btn.projects">استعرض المشاريع</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="bento-card rounded-3xl p-7 sm:p-10 reveal">
+          <h2 class="text-center text-2xl sm:text-3xl font-black text-amber-400 mb-8"><i class="fa-solid fa-graduation-cap me-2"></i><span data-i18n="about.edu.title">المسيرة التعليمية</span></h2>
+          <div class="grid gap-5 md:grid-cols-3 text-start">
+            <div class="rounded-2xl border border-crimson-500/30 bg-obsidian/65 p-6 dir-accent-red">
+              <div class="text-xs font-bold text-amber-400 mb-2"><i class="fa-solid fa-calendar me-1.5"></i><span data-i18n="about.edu.1.y">2024 - 2025</span></div>
+              <h3 class="text-base font-black text-white" data-i18n="about.edu.1.t">الثانوية الفنية للتدريب والتعليم المزدوج</h3>
+              <p class="mt-2 text-sm text-crimson-400 font-bold" data-i18n="about.edu.1.s">قسم الإلكترونيات الصناعية</p>
+              <p class="mt-1.5 text-xs text-slate-400" data-i18n="about.edu.1.d">حصل م/ عبدالله جاد على المركز الثالث على مستوى المدرسة.</p>
+            </div>
+            <div class="rounded-2xl border border-amber-400/30 bg-obsidian/65 p-6 dir-accent-gold">
+              <div class="text-xs font-bold text-amber-400 mb-2"><i class="fa-solid fa-calendar me-1.5"></i><span data-i18n="about.edu.2.y">2025 - 2026</span></div>
+              <h3 class="text-base font-black text-white" data-i18n="about.edu.2.t">المعهد العالي للعلوم الصحية التطبيقية - شربين</h3>
+              <p class="mt-2 text-sm text-cyber-400 font-bold" data-i18n="about.edu.2.s">قسم صيانة الأجهزة الطبية</p>
+              <p class="mt-1.5 text-xs text-slate-400" data-i18n="about.edu.2.d">م/ عبدالله جاد في مرحلة جديدة من التميز الأكاديمي والقيادي.</p>
+            </div>
+            <div class="rounded-2xl border border-cyber-500/30 bg-obsidian/65 p-6 dir-accent-cyan">
+              <div class="text-xs font-bold text-amber-400 mb-2"><i class="fa-solid fa-rocket me-1.5"></i><span data-i18n="about.edu.3.y">المستقبل</span></div>
+              <h3 class="text-base font-black text-white" data-i18n="about.edu.3.t">طموحات وأهداف م/ عبدالله جاد</h3>
+              <p class="mt-2 text-sm text-amber-300 font-bold" data-i18n="about.edu.3.s">التخصص في صيانة وتطوير الأجهزة الطبية</p>
+              <p class="mt-1.5 text-xs text-slate-400" data-i18n="about.edu.3.d">دمج خبرات الإلكترونيات والبرمجيات مع صيانة الأجهزة الطبية.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exhibitions & Governors -->
+        <div class="bento-card rounded-3xl p-7 sm:p-10 reveal">
+          <h2 class="text-center text-2xl sm:text-3xl font-black text-amber-400 mb-8"><i class="fa-solid fa-landmark me-2"></i><span data-i18n="about.ex.title">المشاركات في معارض التعليم الفني</span></h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="rounded-2xl border border-emerald-500/30 bg-obsidian/65 p-6 text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 text-2xl mb-4"><i class="fa-solid fa-calendar-check"></i></div>
+              <h3 class="text-lg font-black text-white" data-i18n="about.ex.1.t">معرض مخرجات التعليم الفني 2025</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-300" data-i18n-html="about.ex.1.d">تم عرض مشروع م/ عبدالله جاد أمام <strong class="text-amber-400">اللواء أشرف الجندي</strong> — محافظ الغربية السابق.</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3.5 py-1 text-xs font-bold text-emerald-300"><i class="fa-solid fa-circle-check"></i><span data-i18n="about.ex.1.b">مشاركة ناجحة</span></span>
+            </div>
+            <div class="rounded-2xl border border-purple-500/35 bg-obsidian/65 p-6 text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-400 text-2xl mb-4"><i class="fa-solid fa-calendar-plus"></i></div>
+              <h3 class="text-lg font-black text-white" data-i18n="about.ex.2.t">معرض مخرجات التعليم الفني 2026</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-300" data-i18n-html="about.ex.2.d">تم عرض مشروع م/ عبدالله جاد أمام <strong class="text-amber-400">اللواء علاء عبدالمعطي</strong> — محافظ الغربية الحالي.</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 px-3.5 py-1 text-xs font-bold text-purple-300"><i class="fa-solid fa-circle-check"></i><span data-i18n="about.ex.2.b">مشاركة للمرة الثانية</span></span>
+            </div>
+          </div>
+          <div class="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4 text-center text-sm text-slate-200">
+            <i class="fa-solid fa-award text-amber-400 me-1.5"></i>
+            <span data-i18n-html="about.ex.note"><strong class="text-amber-400">إنجاز فريد:</strong> عرض <strong class="gold-name">م/ عبدالله جاد</strong> مشاريعه أمام <strong class="text-crimson-400">محافظين</strong> للغربية في نسختين متتاليتين من المعرض.</span>
+          </div>
+        </div>
+
+        <!-- Achievements Timeline -->
+        <div class="bento-card rounded-3xl p-7 sm:p-10 reveal">
+          <h2 class="text-center text-2xl sm:text-3xl font-black text-amber-400 mb-8"><i class="fa-solid fa-road me-2"></i><span data-i18n="about.tl.title">رحلة الإنجازات والتكريمات</span></h2>
+          <div class="timeline-rail space-y-4 max-w-4xl mx-auto text-start">
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.1.t">🏆 المركز الأول - المدرسة</h3><span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2024</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.1.d">مسابقة المبتكر الصغير</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.2.t">🏆 المركز الأول - إدارة شرق المحلة</h3><span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2024</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.2.d">تألق في مسابقة المبتكر الصغير</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.3.t">🏆 المركز الأول - مديرية الغربية</h3><span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2024</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.3.d">بطل المحافظة في المبتكر الصغير</p></div>
+            <div class="relative rounded-2xl border border-amber-400/40 bg-amber-400/5 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-white" data-i18n="about.tl.4.t">🥇 المركز الرابع - الجمهورية</h3><span class="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2024</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.4.d">مسابقة المبتكر الصغير 2024</p></div>
+
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-crimson-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.5.t">🏆 المركز الأول - المدرسة</h3><span class="rounded-full bg-crimson-500/20 px-2.5 py-0.5 text-[11px] font-bold text-crimson-300">2025</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.5.d">مسابقة أوائل الطلبة</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-crimson-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.6.t">🏆 المركز الأول - مديرية الغربية</h3><span class="rounded-full bg-crimson-500/20 px-2.5 py-0.5 text-[11px] font-bold text-crimson-300">2025</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.6.d">في صدارة المديرية</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-crimson-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-crimson-400" data-i18n="about.tl.7.t">🏆 المركز الأول - القطاع</h3><span class="rounded-full bg-crimson-500/20 px-2.5 py-0.5 text-[11px] font-bold text-crimson-300">2025</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.7.d">بطل القطاع التعليمي</p></div>
+            <div class="relative rounded-2xl border border-amber-400/40 bg-amber-400/5 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-white" data-i18n="about.tl.8.t">🥇 المركز الخامس - الجمهورية</h3><span class="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2025</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.8.d">مسابقة أوائل الطلبة 2025</p></div>
+            <div class="relative rounded-2xl border border-emerald-500/35 bg-emerald-500/5 p-4"><span class="timeline-dot bg-emerald-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-emerald-400" data-i18n="about.tl.9.t">🏛️ معرض مخرجات التعليم الفني</h3><span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">2025</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.9.d">عرض المشروع أمام اللواء أشرف الجندي — محافظ الغربية</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-amber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-amber-300" data-i18n="about.tl.10.t">⭐ الطالب المثالي - المدرسة</h3><span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">2025</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.10.d">لقب الطالب المثالي 2025</p></div>
+            <div class="relative rounded-2xl border border-white/10 bg-obsidian/65 p-4"><span class="timeline-dot bg-cyber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-white" data-i18n="about.tl.11.t">🎓 المركز الثالث - المدرسة</h3><span class="rounded-full bg-cyber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyber-300">2025</span></div><p class="mt-1 text-xs text-slate-300" data-i18n="about.tl.11.d">الثانوية الفنية — قسم إلكترونيات صناعية</p></div>
+
+            <div class="relative rounded-2xl border border-purple-500/35 bg-purple-500/5 p-4"><span class="timeline-dot bg-purple-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-purple-300" data-i18n="about.tl.12.t">🏛️ معرض مخرجات التعليم الفني (للمرة الثانية)</h3><span class="rounded-full bg-purple-500/20 px-2.5 py-0.5 text-[11px] font-bold text-purple-300">2026</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.12.d">عرض المشروع أمام اللواء علاء عبدالمعطي — محافظ الغربية</p></div>
+            <div class="relative rounded-2xl border border-cyber-500/35 bg-cyber-500/5 p-4"><span class="timeline-dot bg-cyber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-cyber-300" data-i18n="about.tl.13.t">🏥 المعهد العالي للعلوم الصحية التطبيقية</h3><span class="rounded-full bg-cyber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyber-300">2026</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.13.d">الالتحاق بقسم صيانة الأجهزة الطبية</p></div>
+            <div class="relative rounded-2xl border border-cyber-500/40 bg-cyber-500/10 p-4"><span class="timeline-dot bg-cyber-400 ring-4 ring-midnight"></span><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-black text-cyber-300" data-i18n="about.tl.14.t">🏥 ليدر الفرقة الأولى - لجميع الشعب</h3><span class="rounded-full bg-cyber-500/25 px-2.5 py-0.5 text-[11px] font-bold text-white">2026</span></div><p class="mt-1 text-xs text-slate-200" data-i18n="about.tl.14.d">صيانة أجهزة طبية · المختبرات الطبية · الأشعة والتصوير الطبي</p></div>
+          </div>
+        </div>
+
+        <!-- Achievements by Numbers -->
+        <div class="bento-card rounded-3xl p-7 sm:p-10 reveal">
+          <h2 class="text-center text-2xl sm:text-3xl font-black text-amber-400 mb-8"><i class="fa-solid fa-chart-line me-2"></i><span data-i18n="about.num.title">الإنجازات بالأرقام</span></h2>
+          <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 text-center">
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-trophy text-3xl text-crimson-400 mb-2"></i><div class="text-3xl font-black text-amber-400">11</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.1">إنجاز رسمي</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.1s">(مراكز متقدمة في مسابقات)</div></div>
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-medal text-3xl text-crimson-400 mb-2"></i><div class="text-3xl font-black text-amber-400">2</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.2">مراكز جمهورية</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.2s">(الرابع 2024، الخامس 2025)</div></div>
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-landmark text-3xl text-crimson-400 mb-2"></i><div class="text-3xl font-black text-amber-400">2</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.3">معارض تعليم فني</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.3s">(2025 - 2026)</div></div>
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-user-tie text-3xl text-crimson-400 mb-2"></i><div class="text-3xl font-black text-amber-400">2</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.4">محافظين</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.4s">(اللواء الجندي - اللواء عبدالمعطي)</div></div>
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-star text-3xl text-amber-400 mb-2"></i><div class="text-3xl font-black text-amber-400">1</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.5">الطالب المثالي</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.5s">على مستوى المدرسة 2025</div></div>
+            <div class="rounded-2xl border border-white/10 bg-obsidian/65 p-5"><i class="fa-solid fa-graduation-cap text-3xl text-crimson-400 mb-2"></i><div class="text-3xl font-black text-amber-400">2</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.6">مراحل تعليمية</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.6s">ثانوي فني - معهد صحي</div></div>
+            <div class="rounded-2xl border border-cyber-500/35 bg-cyber-500/5 p-5 col-span-2 sm:col-span-1 lg:col-span-2"><i class="fa-solid fa-heartbeat text-3xl text-cyber-400 mb-2"></i><div class="text-2xl font-black text-cyber-300" data-i18n="about.num.7v">جديد</div><div class="text-sm font-bold text-white mt-1" data-i18n="about.num.7">صيانة أجهزة طبية</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="about.num.7s">المعهد العالي للعلوم الصحية التطبيقية - شربين</div></div>
+          </div>
+        </div>
+
+        <!-- Vision, Mission, Values -->
+        <div class="grid gap-6 md:grid-cols-3 text-center reveal">
+          <div class="bento-card rounded-3xl p-7"><i class="fa-solid fa-eye text-3xl text-amber-400"></i><h3 class="mt-3 text-xl font-black text-crimson-400" data-i18n="about.vmv.vT">رؤيتنا</h3><p class="mt-2 text-sm leading-7 text-slate-300" data-i18n="about.vmv.vD">أن نكون روادًا في مجال البرمجيات، السحابة، والإلكترونيات على مستوى الشرق الأوسط، نقدم حلولاً مبتكرة تواكب التطور العالمي.</p></div>
+          <div class="bento-card bento-card-red rounded-3xl p-7"><i class="fa-solid fa-bullhorn text-3xl text-amber-400"></i><h3 class="mt-3 text-xl font-black text-crimson-400" data-i18n="about.vmv.mT">رسالتنا</h3><p class="mt-2 text-sm leading-7 text-slate-300" data-i18n="about.vmv.mD">تمكين الأفراد والشركات من خلال حلول تقنية متكاملة عالية الجودة، مع الالتزام بأعلى معايير الدقة والأمان والابتكار.</p></div>
+          <div class="bento-card bento-card-gold rounded-3xl p-7"><i class="fa-solid fa-gem text-3xl text-amber-400"></i><h3 class="mt-3 text-xl font-black text-crimson-400" data-i18n="about.vmv.lT">قيمنا</h3><p class="mt-2 text-sm leading-7 text-slate-300" data-i18n="about.vmv.lD">الابتكار، الجودة، النزاهة، التعاون، والتميز المستمر في خدمة عملائنا.</p></div>
+        </div>
+
+        <div class="text-center pt-2">
+          <a href="index.html" class="btn-primary inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-bold text-white"><i class="fa-solid fa-house"></i><span data-i18n="about.backHome">العودة للرئيسية</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-midnight/95 pt-14 pb-8 mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4 space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="h-11 w-11 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+            <div><div class="text-lg font-black text-white">A.D.Gad</div><div class="text-[11px] text-cyber-400 font-semibold" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div></div>
+          </a>
+          <p class="text-xs leading-7 text-slate-400 max-w-xs" data-i18n="footer.about">شركة هندسة تكنولوجية متكاملة تجمع بين تصميم وتطوير المواقع، السيرفرات والباك اند، المنيو الإلكتروني، والأنظمة المدمجة وتصميم PCB.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://www.facebook.com/profile.php?id=61571597246257" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-400"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+            <a href="https://www.instagram.com/a_d_gad_electronics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-pink-400"><i class="fa-brands fa-instagram text-xs"></i></a>
+            <a href="https://x.com/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="X" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-sky-300"><i class="fa-brands fa-x-twitter text-xs"></i></a>
+            <a href="https://t.me/ADGadTech" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-cyber-400"><i class="fa-brands fa-telegram text-xs"></i></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+            <a href="https://www.youtube.com/@A.D.GadElectronicsCompany" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-crimson-400"><i class="fa-brands fa-youtube text-xs"></i></a>
+            <a href="https://www.linkedin.com/company/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-300"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.pages">الشركة</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-cyber-400" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="nav.services">الخدمات</a></li>
+            <li><a href="Projects.html" class="hover:text-cyber-400" data-i18n="nav.projects">المشاريع</a></li>
+            <li><a href="portfolio.html" class="hover:text-cyber-400" data-i18n="nav.portfolio">معرض الأعمال</a></li>
+            <li><a href="About.html" class="hover:text-cyber-400" data-i18n="nav.about">من نحن</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.services">أبرز الخدمات</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.web">تصميم المواقع والواجهات</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.servers">السيرفرات والباك اند والدومين</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.menu">المنيو الإلكتروني QR للمطاعم</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.pcb">PCB والأنظمة المدمجة وكاميرات 4K</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.contact">تواصل مباشر</h4>
+          <div class="space-y-2.5 text-xs text-slate-300">
+            <a href="mailto:adgadabdallahgad@gmail.com" class="flex items-center gap-2 hover:text-cyber-400"><i class="fa-solid fa-envelope text-crimson-400"></i><span dir="ltr" class="truncate">adgadabdallahgad@gmail.com</span></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-emerald-400"></i><span dir="ltr">+20 111 525 5682</span></a>
+            <div class="flex items-start gap-2 text-slate-400 pt-1"><i class="fa-solid fa-clock text-cyber-400 mt-0.5"></i><span data-i18n="footer.hours">الأحد – الخميس: 9 ص – 6 م · دعم واتساب 24/7</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 border-t border-white/5 pt-6 text-center text-xs text-slate-500" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لـ A.D.Gad — نفخر بخدمة عملائنا في مصر والكويت والعالم العربي.</div>
+    </div>
+  </footer>
+
+  <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.waFloat" aria-label="تواصل عبر واتساب" class="float-wa fixed bottom-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white shadow-xl sm:hidden"><i class="fa-brands fa-whatsapp"></i></a>
+  <button id="scrollTopBtn" type="button" class="float-top fixed bottom-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full btn-primary text-white shadow-xl" data-i18n-aria="aria.scrollTop" aria-label="العودة للأعلى"><i class="fa-solid fa-chevron-up"></i></button>
+  <div id="toast" class="fixed bottom-24 sm:bottom-6 start-5 z-50 hidden max-w-sm rounded-2xl border border-cyber-500/40 bg-midnight/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-xl"></div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
