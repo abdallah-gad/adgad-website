@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="A.D.Gad - شركة هندسة تكنولوجية متكاملة: تصميم المواقع، الفرونت اند والباك اند، إعداد السيرفرات وتوجيهات شراء الدومين، المنيو الإلكتروني QR للمطاعم والكافيهات، تصميم PCB والأنظمة المدمجة وكاميرات المراقبة." />
   <meta property="og:title" content="A.D.Gad | هندسة البرمجيات والسحابة والإلكترونيات" />
   <meta property="og:description" content="حلول ويب، سيرفرات وباك اند، دومين، منيو إلكتروني للمطاعم والكافيهات، تصميم PCB وأنظمة مدمجة بمستوى الشركات العالمية." />
@@ -47,53 +47,905 @@
   </script>
   <link rel="stylesheet" href="assets/styles.css" />
   <title>A.D.Gad | هندسة البرمجيات والسحابة والإلكترونيات</title>
+
+  <!-- ================================================================
+       WOW ENTERPRISE CYBER-GLASS HEADER & DRAWER STYLES (SELF-CONTAINED)
+       ================================================================ -->
+  <style id="adgad-wow-header-css">
+    :root {
+      --wow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --wow-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes wowHeaderDrop {
+      0% { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes wowSpinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes wowBorderBeam {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes wowShineSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      55%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes wowPulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      50% { transform: scale(1.12); opacity: 0.9; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes wowDrawerItem {
+      0% { opacity: 0; transform: translateX(18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    html[dir="ltr"] @keyframes wowDrawerItem {
+      0% { opacity: 0; transform: translateX(-18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Main Fixed Header Wrapper with Safe-Area (PWA & Notch ready) */
+    .adgad-wow-header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 55;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-inline: 0;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transition: padding 0.45s var(--wow-ease);
+      animation: wowHeaderDrop 0.65s var(--wow-ease) both;
+      pointer-events: none;
+    }
+
+    .adgad-wow-header.is-scrolled {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+      padding-inline: 12px;
+    }
+    @media (min-width: 640px) {
+      .adgad-wow-header.is-scrolled {
+        padding-inline: 20px;
+      }
+    }
+
+    /* Inner Glass Shell (morphs into floating pill island on scroll) */
+    .adgad-header-shell {
+      position: relative;
+      pointer-events: auto;
+      max-width: 82rem;
+      margin-inline: auto;
+      border-radius: 0;
+      background: rgba(5, 8, 17, 0.72);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      transition:
+        border-radius 0.45s var(--wow-ease),
+        background 0.4s var(--wow-ease),
+        border-color 0.4s var(--wow-ease),
+        box-shadow 0.45s var(--wow-ease),
+        max-width 0.45s var(--wow-ease);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .adgad-wow-header.is-scrolled .adgad-header-shell {
+      max-width: 78rem;
+      border-radius: 22px;
+      background: rgba(7, 11, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 18px 46px -12px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(0, 212, 255, 0.08),
+        0 0 36px -18px rgba(229, 25, 36, 0.45);
+    }
+
+    /* Interactive Cursor Spotlight Glow (Desktop) */
+    .adgad-header-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(0, 212, 255, 0.12),
+        rgba(229, 25, 36, 0.07) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+    @media (hover: hover) {
+      .adgad-header-shell:hover::before { opacity: 1; }
+    }
+
+    /* Traveling Neon Laser Bottom Border */
+    .adgad-header-shell::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(229, 25, 36, 0.85) 22%,
+        rgba(0, 212, 255, 0.95) 50%,
+        rgba(168, 85, 247, 0.75) 75%,
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      animation: wowBorderBeam 5.5s linear infinite;
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .adgad-header-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .adgad-header-inner { gap: 0.75rem; padding: 0.65rem 1.25rem; }
+    }
+    @media (min-width: 1024px) {
+      .adgad-header-inner { gap: 1rem; padding: 0.65rem 1.5rem; }
+    }
+
+    /* Spinning Conic Neon Ring for Logo */
+    .wow-logo-orb {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      padding: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(229, 25, 36, 0.25), 0 0 18px rgba(0, 212, 255, 0.16);
+      transition: transform 0.35s var(--wow-spring), box-shadow 0.35s ease;
+    }
+    .wow-logo-orb::before {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      background: conic-gradient(from 0deg, #e51924, #00d4ff, #a855f7, #e51924);
+      animation: wowSpinRing 5.5s linear infinite;
+    }
+    .wow-brand-link:hover .wow-logo-orb {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow: 0 0 26px rgba(0, 212, 255, 0.42), 0 0 20px rgba(229, 25, 36, 0.35);
+    }
+    .wow-brand-link:hover .wow-logo-orb::before {
+      animation-duration: 2.2s;
+    }
+    .wow-logo-orb img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #05070e;
+      display: block;
+    }
+
+    .wow-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #10b981;
+      animation: wowPulseDot 2.2s ease-in-out infinite;
+    }
+
+    /* Animated Hamburger Button */
+    .wow-burger {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--wow-spring);
+    }
+    .wow-burger:hover {
+      border-color: rgba(0, 212, 255, 0.55);
+      background: rgba(0, 212, 255, 0.12);
+    }
+    .wow-burger:active { transform: scale(0.92); }
+    .wow-burger-line {
+      display: block;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff, #38bdf8);
+      transition: transform 0.35s var(--wow-ease), opacity 0.25s ease, width 0.3s ease;
+      transform-origin: center;
+    }
+    .wow-burger-line:nth-child(1) { width: 18px; }
+    .wow-burger-line:nth-child(2) { width: 13px; align-self: flex-end; margin-inline-end: 10px; }
+    html[dir="ltr"] .wow-burger-line:nth-child(2) { align-self: flex-start; margin-inline-start: 10px; margin-inline-end: 0; }
+    .wow-burger-line:nth-child(3) { width: 18px; }
+    .wow-burger[aria-expanded="true"] .wow-burger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .wow-burger[aria-expanded="true"] .wow-burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .wow-burger[aria-expanded="true"] .wow-burger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Desktop Floating Magnetic Nav Capsule */
+    .wow-nav-track {
+      position: relative;
+      display: none;
+      align-items: center;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    @media (min-width: 1024px) {
+      .wow-nav-track { display: flex; }
+    }
+
+    #adgadNavPill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(229, 25, 36, 0.28), rgba(0, 212, 255, 0.26));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        transform 0.38s var(--wow-spring),
+        width 0.38s var(--wow-spring),
+        opacity 0.25s ease;
+      z-index: 0;
+    }
+
+    .wow-nav-track .top-nav-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      transition: color 0.25s ease, transform 0.25s var(--wow-spring);
+    }
+    @media (min-width: 1280px) {
+      .wow-nav-track .top-nav-link {
+        padding: 7px 15px;
+        font-size: 13px;
+      }
+    }
+    .wow-nav-track .top-nav-link:hover,
+    .wow-nav-track .top-nav-link.active {
+      color: #ffffff !important;
+    }
+    .wow-nav-track .top-nav-link i {
+      font-size: 11px;
+      opacity: 0.72;
+      transition: transform 0.25s var(--wow-spring), color 0.25s ease, opacity 0.25s ease;
+    }
+    .wow-nav-track .top-nav-link:hover i,
+    .wow-nav-track .top-nav-link.active i {
+      opacity: 1;
+      color: #38bdf8;
+      transform: translateY(-1px) scale(1.1);
+    }
+
+    /* Action Buttons */
+    .wow-cta-btn {
+      position: relative;
+      overflow: hidden;
+      height: 38px;
+      border-radius: 12px;
+      padding-inline: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e51924 0%, #c4121c 55%, #0284c7 140%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 22px -6px rgba(229, 25, 36, 0.65);
+      transition: transform 0.28s var(--wow-spring), box-shadow 0.28s ease;
+    }
+    @media (min-width: 640px) {
+      .wow-cta-btn { padding-inline: 15px; font-size: 12px; }
+    }
+    .wow-cta-btn::before {
+      content: "";
+      position: absolute;
+      inset-y: 0;
+      left: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: wowShineSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .wow-cta-btn:hover {
+      transform: translateY(-1.5px) scale(1.03);
+      box-shadow: 0 12px 28px -6px rgba(0, 212, 255, 0.45), 0 8px 24px -6px rgba(229, 25, 36, 0.7);
+    }
+    .wow-cta-btn:hover i {
+      transform: translate(-2px, -2px) rotate(-10deg);
+    }
+    .wow-cta-btn i { transition: transform 0.3s var(--wow-spring); }
+
+    .wow-lang-btn {
+      height: 38px !important;
+      padding-inline: 10px !important;
+      border-radius: 12px !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      font-size: 11.5px !important;
+      font-weight: 800;
+      color: #e2e8f0;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--wow-spring);
+    }
+    .wow-lang-btn:hover {
+      border-color: rgba(0, 212, 255, 0.5) !important;
+      background: rgba(0, 212, 255, 0.12) !important;
+      transform: translateY(-1px);
+    }
+    .wow-lang-btn:hover i {
+      transform: rotate(180deg);
+    }
+    .wow-lang-btn i { transition: transform 0.55s var(--wow-ease); }
+
+    /* Mobile/App Drawer WOW Upgrade */
+    #sidebarDrawer {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 212, 255, 0.08);
+    }
+    #sidebarDrawer.open .drawer-link,
+    #sidebarDrawer.is-open .drawer-link,
+    body.drawer-open #sidebarDrawer .drawer-link {
+      animation: wowDrawerItem 0.42s var(--wow-ease) both;
+    }
+    #sidebarDrawer .drawer-link:nth-child(1) { animation-delay: 0.04s; }
+    #sidebarDrawer .drawer-link:nth-child(2) { animation-delay: 0.09s; }
+    #sidebarDrawer .drawer-link:nth-child(3) { animation-delay: 0.14s; }
+    #sidebarDrawer .drawer-link:nth-child(4) { animation-delay: 0.19s; }
+    #sidebarDrawer .drawer-link:nth-child(5) { animation-delay: 0.24s; }
+    #sidebarDrawer .drawer-link:nth-child(6) { animation-delay: 0.29s; }
+
+    #sidebarDrawer .drawer-link.active {
+      background: linear-gradient(135deg, rgba(229, 25, 36, 0.16), rgba(0, 212, 255, 0.14));
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #ffffff;
+    }
+    #sidebarDrawer .drawer-link.active .drawer-icon {
+      background: linear-gradient(135deg, rgba(229, 25, 36, 0.3), rgba(0, 212, 255, 0.3));
+      color: #38bdf8;
+    }
+    #sidebarDrawer .drawer-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Extra-tight phone width safeguard (<= 380px) */
+    @media (max-width: 380px) {
+      .wow-brand-name { font-size: 0.92rem !important; }
+      .wow-logo-orb { width: 35px; height: 35px; border-radius: 11px; }
+      .wow-logo-orb img { border-radius: 9px; }
+      .wow-burger { width: 36px; height: 36px; }
+      .wow-cta-btn { height: 35px; padding-inline: 9px; font-size: 11px; }
+      .wow-lang-btn { height: 35px !important; padding-inline: 8px !important; }
+    }
+
+    /* Standalone App / PWA mode tweaks */
+    @media (display-mode: standalone) {
+      .adgad-wow-header {
+        background: linear-gradient(to bottom, rgba(5, 7, 14, 0.96), rgba(5, 7, 14, 0.65) 75%, transparent) !important;
+      }
+      .adgad-wow-header.is-scrolled {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .adgad-wow-header,
+      .wow-logo-orb::before,
+      .adgad-header-shell::after,
+      .wow-cta-btn::before,
+      .wow-live-dot {
+        animation: none !important;
+      }
+    }
+  </style>
+
+
+  <!-- ================================================================
+       LUXURY CINEMATIC APP LAUNCH SPLASH SCREEN (SELF-CONTAINED)
+       ================================================================ -->
+  <style id="adgad-splash-css">
+    @keyframes splashOrbDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(26px, -20px, 0) scale(1.12); }
+    }
+    @keyframes splashOrbitCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes splashOrbitCCW {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes splashPulseRing {
+      0% { transform: scale(0.72); opacity: 0.75; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes splashLogoIn {
+      0% { opacity: 0; transform: scale(0.45) rotate(-14deg); filter: blur(10px); }
+      65% { opacity: 1; transform: scale(1.06) rotate(2deg); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+    }
+    @keyframes splashTextRise {
+      0% { opacity: 0; transform: translate3d(0, 18px, 0); letter-spacing: 0.28em; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); letter-spacing: 0.08em; }
+    }
+    @keyframes splashSubRise {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes splashSheen {
+      0% { transform: translateX(-160%) skewX(-20deg); }
+      55%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes splashTitleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes splashParticleFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      25% { opacity: 0.85; }
+      85% { opacity: 0.6; }
+      100% { transform: translate3d(0, -140px, 0) scale(1.1); opacity: 0; }
+    }
+
+    #adgadLuxurySplash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #05070e;
+      overflow: hidden;
+      padding: env(safe-area-inset-top, 16px) 24px env(safe-area-inset-bottom, 20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s ease;
+    }
+    #adgadLuxurySplash.is-hidden {
+      display: none !important;
+    }
+    #adgadLuxurySplash.is-leaving {
+      opacity: 0;
+      transform: scale(1.07);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .splash-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black 18%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at center, black 18%, transparent 72%);
+      pointer-events: none;
+    }
+    .splash-orb-red {
+      position: absolute;
+      top: 12%;
+      right: -12%;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(229, 25, 36, 0.32), transparent 68%);
+      filter: blur(36px);
+      animation: splashOrbDrift 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .splash-orb-cyan {
+      position: absolute;
+      bottom: 10%;
+      left: -12%;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.28), transparent 68%);
+      filter: blur(40px);
+      animation: splashOrbDrift 8.5s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+    .splash-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .splash-particle {
+      position: absolute;
+      bottom: 15%;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: splashParticleFloat 3.4s ease-in-out infinite;
+    }
+    .splash-particle.red {
+      background: #ff4d57;
+      box-shadow: 0 0 10px #ff4d57;
+    }
+    .splash-particle.gold {
+      background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+    }
+
+    .splash-skip-btn {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 18px);
+      inset-inline-end: 20px;
+      z-index: 10;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .splash-skip-btn:hover {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: rgba(0, 212, 255, 0.45);
+      color: #fff;
+    }
+
+    .splash-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .splash-emblem-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 640px) {
+      .splash-emblem-wrap { width: 196px; height: 196px; }
+    }
+
+    .splash-pulse-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(0, 212, 255, 0.55);
+      animation: splashPulseRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+    .splash-pulse-ring.delay {
+      border-color: rgba(229, 25, 36, 0.55);
+      animation-delay: 0.75s;
+    }
+
+    .splash-orbit-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(56, 189, 248, 0.38);
+      animation: splashOrbitCW 9s linear infinite;
+      pointer-events: none;
+    }
+    .splash-orbit-outer::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 999px;
+      background: #00d4ff;
+      box-shadow: 0 0 14px #00d4ff;
+    }
+
+    .splash-orbit-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 999px;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #e51924, transparent 35%, #00d4ff 55%, transparent 80%, #fbbf24);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: splashOrbitCCW 3.6s linear infinite;
+      pointer-events: none;
+    }
+
+    .splash-logo-card {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      padding: 3px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(229, 25, 36, 0.9), rgba(0, 212, 255, 0.9));
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(0, 212, 255, 0.25),
+        0 0 36px rgba(229, 25, 36, 0.22);
+      animation: splashLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (min-width: 640px) {
+      .splash-logo-card { width: 126px; height: 126px; border-radius: 32px; }
+    }
+    .splash-logo-card img {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      object-fit: cover;
+      background: #05070e;
+      display: block;
+    }
+    .splash-logo-card::after {
+      content: "";
+      position: absolute;
+      inset-y: 0;
+      left: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      animation: splashSheen 2.4s ease-in-out 0.45s infinite;
+      pointer-events: none;
+    }
+
+    .splash-brand-title {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 30%, #ff4d57 62%, #fbbf24 82%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation:
+        splashTextRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both,
+        splashTitleShimmer 3.2s linear infinite;
+    }
+    @media (min-width: 640px) {
+      .splash-brand-title { font-size: 2.9rem; }
+    }
+
+    .splash-tagline {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #94a3b8;
+      animation: splashSubRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+
+    .splash-badge {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      animation: splashSubRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+    }
+
+    .splash-progress-wrap {
+      margin-top: 28px;
+      width: min(260px, 78vw);
+      animation: splashSubRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+    }
+    .splash-progress-track {
+      position: relative;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .splash-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e51924, #00d4ff, #fbbf24);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.75);
+      transition: width 0.14s linear;
+    }
+    .splash-status-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    #splashPercent {
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+      direction: ltr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #adgadLuxurySplash * { animation: none !important; }
+    }
+  </style>
+
 </head>
 <body data-page="home" class="bg-obsidian text-slate-100 antialiased">
+
+  <!-- Luxury Cinematic App Launch Splash Screen -->
+  <div id="adgadLuxurySplash" role="dialog" aria-modal="true" aria-label="جاري تشغيل تطبيق A.D.Gad">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-orb-red" aria-hidden="true"></div>
+    <div class="splash-orb-cyan" aria-hidden="true"></div>
+    <div class="splash-particles" aria-hidden="true">
+      <span class="splash-particle" style="left:16%; animation-delay:0s;"></span>
+      <span class="splash-particle red" style="left:32%; animation-delay:0.8s;"></span>
+      <span class="splash-particle gold" style="left:48%; animation-delay:1.5s;"></span>
+      <span class="splash-particle" style="left:66%; animation-delay:0.4s;"></span>
+      <span class="splash-particle red" style="left:82%; animation-delay:1.2s;"></span>
+    </div>
+
+    <button id="adgadSplashSkip" type="button" class="splash-skip-btn">تخطي</button>
+
+    <div class="splash-stage">
+      <div class="splash-emblem-wrap">
+        <span class="splash-pulse-ring"></span>
+        <span class="splash-pulse-ring delay"></span>
+        <span class="splash-orbit-outer"></span>
+        <span class="splash-orbit-inner"></span>
+        <div class="splash-logo-card">
+          <img src="icons/icon-512.png" alt="A.D.Gad" onerror="this.onerror=null; this.src='icons/icon.png';" />
+        </div>
+      </div>
+
+      <div class="splash-brand-title" dir="ltr">A.D.Gad</div>
+      <div class="splash-tagline">مستقبل التكنولوجيا يبدأ هنا</div>
+      <div class="splash-badge">
+        <i class="fa-solid fa-microchip"></i>
+        <span>ويب · سحابة · إلكترونيات</span>
+      </div>
+
+      <div class="splash-progress-wrap">
+        <div class="splash-progress-track">
+          <div id="splashProgressBar" class="splash-progress-bar"></div>
+        </div>
+        <div class="splash-status-row">
+          <span id="splashStatusText">جاري تهيئة المنظومة الهندسية...</span>
+          <span id="splashPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Scroll Progress -->
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
-  <!-- Enterprise Glass Navbar -->
-  <header class="site-header">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <!-- Brand Cluster -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <button id="sidebarOpenBtn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:border-cyber-500/50 hover:bg-cyber-500/10 hover:text-cyber-400 transition-all" data-i18n-aria="nav.openMenu" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false">
-          <i class="fa-solid fa-bars text-base"></i>
-        </button>
-        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-          <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20">
-            <img src="icons/icon.png" alt="A.D.Gad Logo" class="h-full w-full rounded-[10px] object-cover bg-obsidian" />
-          </div>
-          <div class="leading-tight">
-            <div class="text-base sm:text-lg font-black tracking-wide text-white group-hover:text-cyber-400 transition-colors">A.D.Gad</div>
-            <div class="hidden sm:block text-[10px] font-semibold text-slate-400" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div>
-          </div>
-        </a>
-      </div>
+    <!-- Enterprise Cyber-Glass Floating Header (Mobile, App & Laptop WOW Edition) -->
+  <header id="adgadWowHeader" class="site-header adgad-wow-header">
+    <div class="adgad-header-shell" id="adgadHeaderShell">
+      <div class="adgad-header-inner">
+        <!-- Brand Cluster -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button id="sidebarOpenBtn" type="button" class="wow-burger lg:hidden" data-i18n-aria="nav.openMenu" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false">
+            <span class="wow-burger-line"></span>
+            <span class="wow-burger-line"></span>
+            <span class="wow-burger-line"></span>
+          </button>
 
-      <!-- Desktop Inline Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 backdrop-blur-xl" aria-label="Main Navigation">
-        <a href="index.html" class="top-nav-link active" data-i18n="nav.home">الرئيسية</a>
-        <a href="Services.html" class="top-nav-link" data-i18n="nav.services">الخدمات</a>
-        <a href="Projects.html" class="top-nav-link" data-i18n="nav.projects">المشاريع</a>
-        <a href="portfolio.html" class="top-nav-link" data-i18n="nav.portfolio">معرض الأعمال</a>
-        <a href="About.html" class="top-nav-link" data-i18n="nav.about">من نحن</a>
-        <a href="Contact.html" class="top-nav-link" data-i18n="nav.contact">اتصل بنا</a>
-      </nav>
+          <a href="index.html" class="wow-brand-link flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+            <div class="wow-logo-orb">
+              <img src="icons/icon.png" alt="A.D.Gad Logo" />
+            </div>
+            <div class="leading-tight min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="wow-brand-name text-[15px] sm:text-lg font-black tracking-wide text-white truncate">A.D.Gad</span>
+                <span class="hidden sm:inline-block wow-live-dot" title="متاح الآن"></span>
+              </div>
+              <div class="hidden xl:block text-[10px] font-semibold text-slate-400 truncate" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div>
+            </div>
+          </a>
+        </div>
 
-      <!-- Actions Cluster -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" class="lang-toggle" title="Switch to English" aria-label="Switch to English">
-          <i class="fa-solid fa-globe text-cyber-400"></i>
-          <span class="lang-toggle-label">EN</span>
-        </button>
-        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 h-[38px] rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-all whitespace-nowrap">
-          <i class="fa-brands fa-whatsapp text-sm"></i><span data-i18n="cta.whatsapp">واتساب</span>
-        </a>
-        <a href="Contact.html" class="btn-primary inline-flex items-center gap-1.5 h-[38px] rounded-xl px-3.5 sm:px-4 text-xs font-extrabold text-white whitespace-nowrap shrink-0">
-          <i class="fa-solid fa-rocket text-[11px]"></i><span data-i18n="cta.startProject">ابدأ مشروعك</span>
-        </a>
+        <!-- Desktop Inline Navigation with Magnetic Sliding Pill -->
+        <nav class="wow-nav-track" id="adgadNavTrack" aria-label="Main Navigation">
+          <span id="adgadNavPill" aria-hidden="true"></span>
+          <a href="index.html" class="top-nav-link active" data-i18n="nav.home"><i class="fa-solid fa-house"></i>الرئيسية</a>
+          <a href="Services.html" class="top-nav-link" data-i18n="nav.services"><i class="fa-solid fa-layer-group"></i>الخدمات</a>
+          <a href="Projects.html" class="top-nav-link" data-i18n="nav.projects"><i class="fa-solid fa-diagram-project"></i>المشاريع</a>
+          <a href="portfolio.html" class="top-nav-link" data-i18n="nav.portfolio"><i class="fa-solid fa-briefcase"></i>معرض الأعمال</a>
+          <a href="About.html" class="top-nav-link" data-i18n="nav.about"><i class="fa-solid fa-circle-info"></i>من نحن</a>
+          <a href="Contact.html" class="top-nav-link" data-i18n="nav.contact"><i class="fa-solid fa-envelope"></i>اتصل بنا</a>
+        </nav>
+
+        <!-- Actions Cluster -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" class="lang-toggle wow-lang-btn" title="Switch to English" aria-label="Switch to English">
+            <i class="fa-solid fa-globe text-cyber-400 text-xs"></i>
+            <span class="lang-toggle-label">EN</span>
+          </button>
+          <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-1.5 h-[38px] rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-2.5 xl:px-3.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/60 transition-all whitespace-nowrap" aria-label="واتساب">
+            <i class="fa-brands fa-whatsapp text-base"></i><span class="hidden xl:inline" data-i18n="cta.whatsapp">واتساب</span>
+          </a>
+          <a href="Contact.html" class="wow-cta-btn">
+            <i class="fa-solid fa-rocket text-[11px]"></i><span data-i18n="cta.startProject">ابدأ مشروعك</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -163,7 +1015,7 @@
     <!-- ================================================================
          1. ENTERPRISE HERO SECTION
          ================================================================ -->
-    <section class="relative enterprise-bg overflow-hidden pt-28 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
+    <section class="relative enterprise-bg overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
       <div class="aurora-orb -top-24 right-[-6%] h-[420px] w-[420px] bg-crimson-500/20"></div>
       <div class="aurora-orb bottom-0 left-[-6%] h-[420px] w-[420px] bg-cyber-500/18" style="animation-delay:-6s;"></div>
 
@@ -1193,5 +2045,163 @@
       start();
     })();
   </script>
+
+  <script id="adgad-wow-header-js">
+    (function () {
+      const header = document.getElementById('adgadWowHeader');
+      const shell = document.getElementById('adgadHeaderShell');
+      const navTrack = document.getElementById('adgadNavTrack');
+      const navPill = document.getElementById('adgadNavPill');
+      const burger = document.getElementById('sidebarOpenBtn');
+      const drawer = document.getElementById('sidebarDrawer');
+
+      if (header) {
+        const onScroll = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 36);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      // Interactive cursor spotlight on header glass
+      if (shell && window.matchMedia('(hover: hover)').matches) {
+        shell.addEventListener('pointermove', (e) => {
+          const rect = shell.getBoundingClientRect();
+          shell.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          shell.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      }
+
+      // Magnetic sliding pill indicator for desktop navigation
+      if (navTrack && navPill) {
+        const links = Array.from(navTrack.querySelectorAll('.top-nav-link'));
+        const getActive = () => navTrack.querySelector('.top-nav-link.active') || links[0];
+
+        const movePill = (target) => {
+          if (!target) return;
+          const trackRect = navTrack.getBoundingClientRect();
+          const rect = target.getBoundingClientRect();
+          if (rect.width === 0) return;
+          navPill.style.width = rect.width + 'px';
+          navPill.style.transform = 'translateX(' + (rect.left - trackRect.left) + 'px)';
+          navPill.style.opacity = '1';
+        };
+
+        const snapToActive = () => movePill(getActive());
+
+        links.forEach((link) => {
+          link.addEventListener('mouseenter', () => movePill(link));
+          link.addEventListener('focus', () => movePill(link));
+        });
+
+        navTrack.addEventListener('mouseleave', snapToActive);
+        window.addEventListener('resize', snapToActive, { passive: true });
+
+        // Run after fonts/i18n settle
+        requestAnimationFrame(snapToActive);
+        setTimeout(snapToActive, 220);
+        setTimeout(snapToActive, 700);
+      }
+
+      // Sync animated burger state with drawer open/close
+      if (burger && drawer) {
+        const observer = new MutationObserver(() => {
+          const isOpen =
+            drawer.classList.contains('open') ||
+            drawer.classList.contains('is-open') ||
+            document.body.classList.contains('drawer-open') ||
+            burger.getAttribute('aria-expanded') === 'true';
+          if (drawer.classList.contains('open') || drawer.classList.contains('is-open')) {
+            burger.setAttribute('aria-expanded', 'true');
+          } else if (!document.body.classList.contains('drawer-open')) {
+            burger.setAttribute('aria-expanded', 'false');
+          }
+        });
+        observer.observe(drawer, { attributes: true, attributeFilter: ['class', 'style'] });
+      }
+    })();
+  </script>
+
+
+  <script id="adgad-splash-js">
+    (function () {
+      const splash = document.getElementById('adgadLuxurySplash');
+      if (!splash) return;
+
+      const bar = document.getElementById('splashProgressBar');
+      const pct = document.getElementById('splashPercent');
+      const status = document.getElementById('splashStatusText');
+      const skipBtn = document.getElementById('adgadSplashSkip');
+
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      // Play every launch inside installed App, and once per session in normal browser tabs
+      const alreadySeen = sessionStorage.getItem('adgad_splash_seen') === '1';
+      if (!isStandalone && alreadySeen) {
+        splash.classList.add('is-hidden');
+        return;
+      }
+
+      const prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+
+      let finished = false;
+      let progress = 0;
+      let timer = null;
+
+      const messages = [
+        { at: 0, text: 'جاري تهيئة المنظومة الهندسية...' },
+        { at: 38, text: 'تفعيل الواجهة وتأمين الاتصال...' },
+        { at: 78, text: 'أهلاً بك في A.D.Gad ✨' }
+      ];
+
+      function dismiss() {
+        if (finished) return;
+        finished = true;
+        if (timer) clearInterval(timer);
+        sessionStorage.setItem('adgad_splash_seen', '1');
+        if (bar) bar.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        splash.classList.add('is-leaving');
+        document.documentElement.style.overflow = prevOverflow;
+        setTimeout(() => {
+          splash.classList.add('is-hidden');
+        }, 720);
+      }
+
+      if (skipBtn) skipBtn.addEventListener('click', dismiss);
+
+      // Smooth ~2.0s luxury progress ramp
+      timer = setInterval(() => {
+        progress += Math.random() * 6.5 + 3.8;
+        if (progress >= 100) {
+          progress = 100;
+          if (bar) bar.style.width = '100%';
+          if (pct) pct.textContent = '100%';
+          if (status) status.textContent = 'أهلاً بك في A.D.Gad ✨';
+          clearInterval(timer);
+          setTimeout(dismiss, 360);
+          return;
+        }
+        const rounded = Math.round(progress);
+        if (bar) bar.style.width = rounded + '%';
+        if (pct) pct.textContent = rounded + '%';
+        for (let i = messages.length - 1; i >= 0; i--) {
+          if (rounded >= messages[i].at) {
+            if (status && status.textContent !== messages[i].text) {
+              status.textContent = messages[i].text;
+            }
+            break;
+          }
+        }
+      }, 65);
+
+      // Safety fallback so splash never gets stuck
+      setTimeout(dismiss, 4200);
+    })();
+  </script>
+
 </body>
 </html>
