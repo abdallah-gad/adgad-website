@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adgad-app-v1';
+const CACHE_NAME = 'adgad-app-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
