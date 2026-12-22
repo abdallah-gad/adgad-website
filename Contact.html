@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تواصل مع A.D.Gad لطلب تصميم موقع، فرونت/باك اند، سيرفر ودومين، منيو إلكتروني QR، أو تصميم PCB والأنظمة المدمجة." />
+  <link rel="icon" type="image/png" href="icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search).get('lang');
+        var l = (p === 'en' || p === 'ar') ? p : localStorage.getItem('adgad_lang');
+        if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070e', midnight: '#0a0f1c', slatepanel: '#101829',
+            crimson: { 400: '#ff4d57', 500: '#e51924', 600: '#c4121c' },
+            cyber: { 400: '#38bdf8', 500: '#00d4ff', 600: '#0284c7' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <title>تواصل معنا وابدأ مشروعك | A.D.Gad</title>
+</head>
+<body data-page="contact" class="bg-obsidian text-slate-100 antialiased">
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+  <header class="site-header">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="sidebarOpenBtn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white" data-i18n-aria="nav.openMenu" aria-label="فتح القائمة الجانبية" aria-controls="sidebarDrawer" aria-expanded="false"><i class="fa-solid fa-bars text-base"></i></button>
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl p-[1.5px] logo-ring shadow-lg shadow-crimson-500/20"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+          <div class="leading-tight"><div class="text-base sm:text-lg font-black tracking-wide text-white group-hover:text-cyber-400 transition-colors">A.D.Gad</div><div class="hidden sm:block text-[10px] font-semibold text-slate-400" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div></div>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 backdrop-blur-xl">
+        <a href="index.html" class="top-nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="Services.html" class="top-nav-link" data-i18n="nav.services">الخدمات</a>
+        <a href="Projects.html" class="top-nav-link" data-i18n="nav.projects">المشاريع</a>
+        <a href="portfolio.html" class="top-nav-link" data-i18n="nav.portfolio">معرض الأعمال</a>
+        <a href="About.html" class="top-nav-link" data-i18n="nav.about">من نحن</a>
+        <a href="Contact.html" class="top-nav-link active" data-i18n="nav.contact">اتصل بنا</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="lang-toggle" title="Switch to English" aria-label="Switch to English"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button>
+        <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 h-[38px] rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap"><i class="fa-brands fa-whatsapp text-sm"></i><span data-i18n="cta.whatsapp">واتساب</span></a>
+        <a href="Contact.html" class="btn-primary inline-flex items-center gap-1.5 h-[38px] rounded-xl px-3.5 sm:px-4 text-xs font-extrabold text-white whitespace-nowrap shrink-0"><i class="fa-solid fa-rocket text-[11px]"></i><span data-i18n="cta.startProject">ابدأ مشروعك</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarOverlay" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm" aria-hidden="true"></div>
+  <aside id="sidebarDrawer" class="fixed top-0 z-[70] flex h-full w-80 max-w-[86vw] flex-col bg-midnight/95 shadow-2xl backdrop-blur-2xl" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+        <div><div class="text-base font-black text-white">A.D.Gad</div><div class="text-[10px] text-slate-400" data-i18n="nav.menuLabel">القائمة الرئيسية</div></div>
+      </div>
+      <button id="sidebarCloseBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300" data-i18n-aria="nav.closeMenu" aria-label="إغلاق القائمة الجانبية"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+      <a href="index.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-house"></i></span><span data-i18n="nav.home">الرئيسية</span></a>
+      <a href="Services.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-layer-group"></i></span><span data-i18n="nav.services">الخدمات</span></a>
+      <a href="Projects.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-diagram-project"></i></span><span data-i18n="nav.projects">المشاريع</span></a>
+      <a href="portfolio.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-briefcase"></i></span><span data-i18n="nav.portfolio">معرض الأعمال</span></a>
+      <a href="About.html" class="drawer-link flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-circle-info"></i></span><span data-i18n="nav.about">من نحن</span></a>
+      <a href="Contact.html" class="drawer-link active flex items-center gap-3 rounded-2xl border border-transparent px-3.5 py-3 text-sm font-bold text-slate-300"><span class="drawer-icon flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 text-sm"><i class="fa-solid fa-envelope"></i></span><span data-i18n="nav.contact">اتصل بنا</span></a>
+    </nav>
+    <div class="border-t border-white/10 p-4"><button type="button" class="lang-toggle w-full justify-center"><i class="fa-solid fa-globe text-cyber-400"></i><span class="lang-toggle-label">EN</span></button></div>
+  </aside>
+
+  <main>
+    <section class="enterprise-bg pt-28 pb-16 sm:pt-36 relative overflow-hidden">
+      <div class="aurora-orb -top-20 right-1/4 h-96 w-96 bg-crimson-500/15"></div>
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="eyebrow eyebrow-red"><i class="fa-solid fa-headset"></i><span data-i18n="contact.eyebrow">متاحون لخدمتك</span></span>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-black text-white" data-i18n="contact.title">تواصل معنا</h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-8" data-i18n="contact.sub">أخبرنا عن مشروعك — سواء كان موقعاً، سيرفراً ودومين، منيو QR، أو نظاماً إلكترونياً — وسنرد عليك خلال أقل من 24 ساعة.</p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-12 text-start">
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8">
+            <h2 class="text-xl font-black text-white mb-6"><i class="fa-solid fa-envelope text-crimson-400 me-2"></i><span data-i18n="contact.form.title">أرسل تفاصيل مشروعك</span></h2>
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1.5 block text-xs font-bold text-slate-300" for="userName" data-i18n="contact.form.name">الاسم كاملاً *</label>
+                  <input id="userName" type="text" required data-i18n-placeholder="contact.form.namePh" placeholder="أدخل اسمك" class="w-full rounded-xl border border-white/10 bg-obsidian/85 px-4 py-3 text-sm text-white outline-none focus:border-cyber-500 transition-colors" />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-bold text-slate-300" for="userEmail" data-i18n="contact.form.email">البريد الإلكتروني *</label>
+                  <input id="userEmail" type="email" required data-i18n-placeholder="contact.form.emailPh" placeholder="example@domain.com" class="w-full rounded-xl border border-white/10 bg-obsidian/85 px-4 py-3 text-sm text-white outline-none focus:border-cyber-500 transition-colors" />
+                </div>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1.5 block text-xs font-bold text-slate-300" for="userPhone" data-i18n="contact.form.phone">رقم الهاتف / واتساب</label>
+                  <input id="userPhone" type="tel" data-i18n-placeholder="contact.form.phonePh" placeholder="+20xxxxxxxxxx" class="w-full rounded-xl border border-white/10 bg-obsidian/85 px-4 py-3 text-sm text-white outline-none focus:border-cyber-500 transition-colors" />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-bold text-slate-300" for="requestType" data-i18n="contact.form.type">نوع الخدمة / الطلب</label>
+                  <select id="requestType" class="w-full rounded-xl border border-white/10 bg-obsidian/95 px-4 py-3 text-sm text-white outline-none focus:border-cyber-500 transition-colors">
+                    <option value="web" data-i18n="contact.opt.web">تصميم وتطوير موقع إلكتروني</option>
+                    <option value="fullstack" data-i18n="contact.opt.fullstack">برمجة Frontend / Backend & APIs</option>
+                    <option value="server" data-i18n="contact.opt.server">إعداد سيرفرات واستضافة VPS</option>
+                    <option value="domain" data-i18n="contact.opt.domain">استشارات وشراء وربط دومين</option>
+                    <option value="menu" data-i18n="contact.opt.menu">تصميم منيو إلكتروني QR للمطاعم/الكافيهات</option>
+                    <option value="pcb" data-i18n="contact.opt.pcb">تصميم PCB / أنظمة مدمجة / IoT</option>
+                    <option value="cctv" data-i18n="contact.opt.cctv">أنظمة أمان وكاميرات مراقبة 4K</option>
+                    <option value="app" data-i18n="contact.opt.app">تطوير تطبيقات أو برامج محاسبة</option>
+                    <option value="support" data-i18n="contact.opt.support">دعم فني / استفسار عام</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-bold text-slate-300" for="userMessage" data-i18n="contact.form.msg">تفاصيل المشروع أو الرسالة *</label>
+                <textarea id="userMessage" rows="5" required data-i18n-placeholder="contact.form.msgPh" placeholder="اكتب فكرة مشروعك أو الخدمة المطلوبة وسنتواصل معك بالخطة والتكلفة..." class="w-full rounded-xl border border-white/10 bg-obsidian/85 px-4 py-3 text-sm text-white outline-none focus:border-cyber-500 resize-none transition-colors"></textarea>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="submit" class="btn-primary inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-extrabold text-white flex-1 sm:flex-none"><i class="fa-solid fa-paper-plane"></i><span data-i18n="contact.form.sendEmail">إرسال عبر البريد</span></button>
+                <button id="sendWhatsappBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/45 bg-emerald-500/15 px-6 py-3.5 text-sm font-extrabold text-emerald-300 hover:bg-emerald-500/25 transition-all flex-1 sm:flex-none"><i class="fa-brands fa-whatsapp text-base"></i><span data-i18n="contact.form.sendWa">إرسال عبر واتساب</span></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bento-card bento-card-red flex items-center justify-between gap-3 rounded-2xl p-4">
+              <a href="mailto:adgadabdallahgad@gmail.com" class="flex items-center gap-3.5 min-w-0 flex-1">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-crimson-500/15 text-crimson-400 text-xl"><i class="fa-solid fa-envelope"></i></div>
+                <div class="min-w-0"><div class="text-xs text-slate-400" data-i18n="contact.info.email">البريد الإلكتروني</div><div class="text-sm font-bold text-white truncate" dir="ltr">adgadabdallahgad@gmail.com</div></div>
+              </a>
+              <button type="button" data-copy="adgadabdallahgad@gmail.com" class="shrink-0 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold text-slate-300 hover:border-cyber-500/50 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+            </div>
+
+            <div class="bento-card flex items-center justify-between gap-3 rounded-2xl p-4">
+              <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 text-xl"><i class="fa-brands fa-whatsapp"></i></div>
+                <div><div class="text-xs text-slate-400" data-i18n="contact.info.wa">واتساب مباشر</div><div class="text-sm font-bold text-white" dir="ltr">+20 111 525 5682</div></div>
+              </a>
+              <button type="button" data-copy="+201115255682" class="shrink-0 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold text-slate-300 hover:border-cyber-500/50 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+            </div>
+
+            <a href="tel:+201115255682" class="bento-card flex items-center gap-3.5 rounded-2xl p-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyber-500/15 text-cyber-400 text-xl"><i class="fa-solid fa-phone"></i></div>
+              <div><div class="text-xs text-slate-400" data-i18n="contact.info.phone">اتصال مباشر</div><div class="text-sm font-bold text-white" dir="ltr">+20 111 525 5682</div></div>
+            </a>
+
+            <a href="https://linktr.ee/A.D.Gad_company" target="_blank" rel="noopener noreferrer" class="bento-card flex items-center gap-3.5 rounded-2xl p-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white text-xl"><i class="fa-solid fa-globe"></i></div>
+              <div><div class="text-xs text-slate-400" data-i18n="contact.info.links">جميع الروابط الرسمية</div><div class="text-sm font-bold text-white" dir="ltr">linktr.ee/adgadtech</div></div>
+            </a>
+
+            <div class="bento-card rounded-2xl p-5 text-center">
+              <h3 class="text-sm font-extrabold text-cyber-400 mb-2"><i class="fa-solid fa-clock me-1.5"></i><span data-i18n="contact.info.hoursTitle">ساعات العمل</span></h3>
+              <p class="text-xs text-slate-300" data-i18n="contact.info.hours1">الأحد - الخميس: 9:00 صباحًا - 6:00 مساءً</p>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="contact.info.hours2">الجمعة والسبت: إجازة (الدعم الفني متاح عبر واتساب 24/7)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official App Stores Section (Moved from index.html) -->
+        <div id="app-download" class="mt-14">
+          <div class="bento-card rounded-[2rem] border border-white/10 bg-midnight/85 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row">
+              <div class="h-16 w-16 shrink-0 overflow-hidden rounded-2xl p-[1.5px] logo-ring shadow-lg">
+                <img src="icons/icon-192.png" alt="A.D.Gad App" class="h-full w-full rounded-[14px] object-cover bg-obsidian" onerror="this.src='icons/icon.png'" />
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-cyber-500/15 border border-cyber-500/30 px-3 py-0.5 text-[11px] font-bold text-cyber-400">
+                  <i class="fa-solid fa-mobile-screen-button"></i><span>التطبيق الرسمي</span>
+                </span>
+                <h2 class="mt-2 text-2xl font-black text-white">تطبيق A.D.Gad للهاتف</h2>
+                <p class="mt-1 text-xs sm:text-sm text-slate-400">قريباً على Google Play و App Store — تصفح صفحات الشركة وخدماتنا وطلباتك بسهولة.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <button id="installPwaNowBtn" type="button" class="btn-primary inline-flex items-center gap-2.5 rounded-2xl px-5 py-3 text-white shadow-lg transition-all cursor-pointer">
+                <i class="fa-solid fa-download text-xl"></i>
+                <div class="text-start leading-tight">
+                  <div class="text-[10px] font-semibold text-white/85">متاح الآن (نسخة مؤقتة)</div>
+                  <div class="text-sm font-black tracking-wide">ثبّت التطبيق الآن</div>
+                </div>
+              </button>
+              <a href="#" data-store="Google Play" class="store-soon-btn inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-obsidian/90 px-5 py-3 text-white hover:border-emerald-400/60 hover:bg-emerald-500/10 transition-all">
+                <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+                <div class="text-start leading-tight">
+                  <div class="text-[10px] font-semibold text-slate-400">قريباً على</div>
+                  <div class="text-sm font-black tracking-wide">Google Play</div>
+                </div>
+              </a>
+              <a href="#" data-store="App Store" class="store-soon-btn inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-obsidian/90 px-5 py-3 text-white hover:border-cyber-400/60 hover:bg-cyber-500/10 transition-all">
+                <i class="fa-brands fa-apple text-2xl text-slate-100"></i>
+                <div class="text-start leading-tight">
+                  <div class="text-[10px] font-semibold text-slate-400">قريباً على</div>
+                  <div class="text-sm font-black tracking-wide">App Store</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="mt-16 max-w-4xl mx-auto">
+          <h2 class="text-center text-2xl sm:text-3xl font-black text-white mb-8" data-i18n="contact.faq.title">الأسئلة الشائعة</h2>
+          <div class="space-y-3 text-start">
+            <div class="faq-item bento-card rounded-2xl p-5 cursor-pointer"><div class="flex items-center justify-between gap-3 font-bold text-sm text-white"><span data-i18n="contact.faq.q1">كم تستغرق مدة تنفيذ الموقع أو المشروع؟</span><i class="faq-chev fa-solid fa-chevron-down text-cyber-400 text-xs shrink-0"></i></div><p class="faq-ans hidden mt-3 text-xs sm:text-sm leading-7 text-slate-300" data-i18n="contact.faq.a1">تختلف المدة حسب حجم المشروع (المنيو الإلكتروني من 2-4 أيام، المواقع من 5-14 يوماً، والأنظمة المتكاملة حسب المتطلبات). يتم تحديد جدول زمني واضح قبل البدء.</p></div>
+            <div class="faq-item bento-card rounded-2xl p-5 cursor-pointer"><div class="flex items-center justify-between gap-3 font-bold text-sm text-white"><span data-i18n="contact.faq.q2">هل تساعدونني في شراء الدومين باسمي الشخصي؟</span><i class="faq-chev fa-solid fa-chevron-down text-cyber-400 text-xs shrink-0"></i></div><p class="faq-ans hidden mt-3 text-xs sm:text-sm leading-7 text-slate-300" data-i18n="contact.faq.a2">نعم بالتأكيد! نرشدك لشراء الدومين من منصات عالمية موثوقة بملكيتك 100% وبدون أي عمولات مخفية، ثم نقوم بربط DNS والسيرفر وSSL والبريد الرسمي بالكامل.</p></div>
+            <div class="faq-item bento-card rounded-2xl p-5 cursor-pointer"><div class="flex items-center justify-between gap-3 font-bold text-sm text-white"><span data-i18n="contact.faq.q3">كيف يعمل المنيو الإلكتروني للمطاعم والكافيهات؟</span><i class="faq-chev fa-solid fa-chevron-down text-cyber-400 text-xs shrink-0"></i></div><p class="faq-ans hidden mt-3 text-xs sm:text-sm leading-7 text-slate-300" data-i18n="contact.faq.a3">يفتح المنيو فوراً على هاتف العميل بمسح كود QR بدون تحميل أي تطبيق، مع إمكانية تحديث الأسعار والأصناف فوراً والطلب المباشر عبر واتساب.</p></div>
+            <div class="faq-item bento-card rounded-2xl p-5 cursor-pointer"><div class="flex items-center justify-between gap-3 font-bold text-sm text-white"><span data-i18n="contact.faq.q4">هل تقدمون خدمات ما بعد البيع وإدارة السيرفر؟</span><i class="faq-chev fa-solid fa-chevron-down text-cyber-400 text-xs shrink-0"></i></div><p class="faq-ans hidden mt-3 text-xs sm:text-sm leading-7 text-slate-300" data-i18n="contact.faq.a4">نعم، نقدم دعمًا فنيًا مجانيًا لمدة 6 أشهر، بالإضافة إلى باقات صيانة وإدارة سيرفرات ونسخ احتياطي اختيارية.</p></div>
+            <div class="faq-item bento-card rounded-2xl p-5 cursor-pointer"><div class="flex items-center justify-between gap-3 font-bold text-sm text-white"><span data-i18n="contact.faq.q5">هل تعملون مع عملاء خارج مصر؟</span><i class="faq-chev fa-solid fa-chevron-down text-cyber-400 text-xs shrink-0"></i></div><p class="faq-ans hidden mt-3 text-xs sm:text-sm leading-7 text-slate-300" data-i18n="contact.faq.a5">نعم، نعمل عن بُعد مع عملاء في مصر والكويت والخليج وكافة دول العالم العربي وأوروبا.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-midnight/95 pt-14 pb-8 mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4 space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="h-11 w-11 overflow-hidden rounded-xl p-[1.5px] logo-ring"><img src="icons/icon.png" alt="A.D.Gad" class="h-full w-full rounded-[10px] object-cover bg-obsidian" /></div>
+            <div><div class="text-lg font-black text-white">A.D.Gad</div><div class="text-[11px] text-cyber-400 font-semibold" data-i18n="brand.tagline">مستقبل التكنولوجيا يبدأ هنا</div></div>
+          </a>
+          <p class="text-xs leading-7 text-slate-400 max-w-xs" data-i18n="footer.about">شركة هندسة تكنولوجية متكاملة تجمع بين تصميم وتطوير المواقع، السيرفرات والباك اند، المنيو الإلكتروني، والأنظمة المدمجة وتصميم PCB.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://www.facebook.com/profile.php?id=61571597246257" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-400"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+            <a href="https://www.instagram.com/a_d_gad_electronics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-pink-400"><i class="fa-brands fa-instagram text-xs"></i></a>
+            <a href="https://x.com/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="X" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-sky-300"><i class="fa-brands fa-x-twitter text-xs"></i></a>
+            <a href="https://t.me/ADGadTech" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-cyber-400"><i class="fa-brands fa-telegram text-xs"></i></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+            <a href="https://www.youtube.com/@A.D.GadElectronicsCompany" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-crimson-400"><i class="fa-brands fa-youtube text-xs"></i></a>
+            <a href="https://www.linkedin.com/company/adgadtech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-300"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.pages">الشركة</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-cyber-400" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="nav.services">الخدمات</a></li>
+            <li><a href="Projects.html" class="hover:text-cyber-400" data-i18n="nav.projects">المشاريع</a></li>
+            <li><a href="portfolio.html" class="hover:text-cyber-400" data-i18n="nav.portfolio">معرض الأعمال</a></li>
+            <li><a href="About.html" class="hover:text-cyber-400" data-i18n="nav.about">من نحن</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.services">أبرز الخدمات</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.web">تصميم المواقع والواجهات</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.servers">السيرفرات والباك اند والدومين</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.menu">المنيو الإلكتروني QR للمطاعم</a></li>
+            <li><a href="Services.html" class="hover:text-cyber-400" data-i18n="footer.srv.pcb">PCB والأنظمة المدمجة وكاميرات 4K</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-4" data-i18n="footer.col.contact">تواصل مباشر</h4>
+          <div class="space-y-2.5 text-xs text-slate-300">
+            <a href="mailto:adgadabdallahgad@gmail.com" class="flex items-center gap-2 hover:text-cyber-400"><i class="fa-solid fa-envelope text-crimson-400"></i><span dir="ltr" class="truncate">adgadabdallahgad@gmail.com</span></a>
+            <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-emerald-400"></i><span dir="ltr">+20 111 525 5682</span></a>
+            <div class="flex items-start gap-2 text-slate-400 pt-1"><i class="fa-solid fa-clock text-cyber-400 mt-0.5"></i><span data-i18n="footer.hours">الأحد – الخميس: 9 ص – 6 م · دعم واتساب 24/7</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 border-t border-white/5 pt-6 text-center text-xs text-slate-500" data-i18n="footer.copy">© 2026 جميع الحقوق محفوظة لـ A.D.Gad — نفخر بخدمة عملائنا في مصر والكويت والعالم العربي.</div>
+    </div>
+  </footer>
+
+  <a href="https://api.whatsapp.com/send/?phone=201115255682" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria.waFloat" aria-label="تواصل عبر واتساب" class="float-wa fixed bottom-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white shadow-xl sm:hidden"><i class="fa-brands fa-whatsapp"></i></a>
+  <button id="scrollTopBtn" type="button" class="float-top fixed bottom-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full btn-primary text-white shadow-xl" data-i18n-aria="aria.scrollTop" aria-label="العودة للأعلى"><i class="fa-solid fa-chevron-up"></i></button>
+  <div id="toast" class="fixed bottom-24 sm:bottom-6 start-5 z-50 hidden max-w-sm rounded-2xl border border-cyber-500/40 bg-midnight/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-xl"></div>
+
+  <!-- Temporary PWA Install Guide Modal -->
+  <div id="installGuideModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-sm rounded-3xl border border-cyber-500/35 bg-midnight p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl p-[1.5px] logo-ring">
+        <img src="icons/icon-192.png" alt="A.D.Gad App" class="h-full w-full rounded-[14px] object-cover bg-obsidian" onerror="this.src='icons/icon.png'" />
+      </div>
+      <h3 class="text-lg font-black text-white">تثبيت تطبيق A.D.Gad</h3>
+      <div id="installGuideText" class="mt-3 text-xs sm:text-sm text-slate-300 leading-7 text-start rounded-2xl bg-white/5 border border-white/10 p-4"></div>
+      <button id="closeInstallGuideBtn" type="button" class="mt-5 btn-cyber rounded-xl px-6 py-2.5 text-xs font-bold">فهمت، إغلاق</button>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+
+  <script>
+    (function () {
+      const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzZcdoM4skN6wlqkhD12bWKYjANNrAS3CfTvOTJ9O5Ob4wRqmi8cuxVaGY16qAcnj4/exec';
+
+      function getFormPayload(channel) {
+        const nameEl = document.getElementById('userName');
+        const emailEl = document.getElementById('userEmail');
+        const phoneEl = document.getElementById('userPhone');
+        const typeEl = document.getElementById('requestType');
+        const msgEl = document.getElementById('userMessage');
+
+        return {
+          name: nameEl ? nameEl.value.trim() : '',
+          email: emailEl ? emailEl.value.trim() : '',
+          phone: phoneEl ? phoneEl.value.trim() : '',
+          requestType: typeEl ? typeEl.value : '',
+          message: msgEl ? msgEl.value.trim() : '',
+          channel: channel,
+          lang: document.documentElement.lang || 'ar',
+          page: 'Contact.html'
+        };
+      }
+
+      function logToGoogleSheet(payload) {
+        if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.indexOf('YOUR_') === 0) {
+          return Promise.resolve(false);
+        }
+        return fetch(GOOGLE_SHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(() => true)
+          .catch(() => false);
+      }
+
+      const contactForm = document.getElementById('contactForm');
+      const waBtn = document.getElementById('sendWhatsappBtn');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', function () {
+          const payload = getFormPayload('email');
+          if (!payload.name && !payload.email && !payload.message) return;
+          logToGoogleSheet(payload);
+        });
+      }
+
+      if (waBtn) {
+        waBtn.addEventListener('click', function () {
+          const payload = getFormPayload('whatsapp');
+          if (!payload.name && !payload.email && !payload.message) return;
+          logToGoogleSheet(payload);
+        });
+      }
+
+      // PWA Install Logic (Moved from index.html)
+      let deferredPwaPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+      });
+
+      const installNowBtn = document.getElementById('installPwaNowBtn');
+      const installModal = document.getElementById('installGuideModal');
+      const installGuideText = document.getElementById('installGuideText');
+      const closeInstallGuideBtn = document.getElementById('closeInstallGuideBtn');
+
+      const openInstallGuide = (html) => {
+        if (!installModal || !installGuideText) return;
+        installGuideText.innerHTML = html;
+        installModal.classList.remove('hidden');
+        installModal.classList.add('flex');
+      };
+
+      if (closeInstallGuideBtn && installModal) {
+        closeInstallGuideBtn.addEventListener('click', () => {
+          installModal.classList.add('hidden');
+          installModal.classList.remove('flex');
+        });
+        installModal.addEventListener('click', (e) => {
+          if (e.target === installModal) {
+            installModal.classList.add('hidden');
+            installModal.classList.remove('flex');
+          }
+        });
+      }
+
+      if (installNowBtn) {
+        installNowBtn.addEventListener('click', async () => {
+          if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            return;
+          }
+          const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+          if (isIOS) {
+            openInstallGuide(
+              '<strong>على آيفون (Safari):</strong><br/>1. اضغط على زر <strong>المشاركة</strong> (المربع بالسهم لأعلى) أسفل الشاشة.<br/>2. مرر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.<br/>3. اضغط <strong>إضافة (Add)</strong> وسيظهر تطبيق A.D.Gad على شاشتك.'
+            );
+          } else {
+            openInstallGuide(
+              '<strong>على أندرويد أو الكمبيوتر (Chrome):</strong><br/>1. افتح قائمة المتصفح (النقاط الثلاث <strong>⋮</strong> بالأعلى).<br/>2. اختر <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق (Install app)</strong>.'
+            );
+          }
+        });
+      }
+
+      window.addEventListener('appinstalled', () => {
+        if (installNowBtn) {
+          installNowBtn.querySelector('div div:last-child').textContent = 'تم تثبيت التطبيق';
+        }
+      });
+
+      document.querySelectorAll('.store-soon-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (btn.getAttribute('href') === '#') {
+            e.preventDefault();
+            const store = btn.getAttribute('data-store') || 'المتجر';
+            const toast = document.getElementById('toast');
+            const msg = 'تطبيق A.D.Gad سيكون متاحاً قريباً على ' + store + '!';
+            if (toast) {
+              toast.textContent = msg;
+              toast.classList.remove('hidden');
+              setTimeout(() => toast.classList.add('hidden'), 3200);
+            } else {
+              alert(msg);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
